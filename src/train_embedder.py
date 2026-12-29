@@ -130,13 +130,13 @@ def train_embedder(config_path: str = "config/training_config.yaml",
         latest_ckpt, last_epoch = find_latest_local_checkpoint(output_dir, prefix="embedder_epoch_")
         if latest_ckpt and latest_ckpt.exists():
             print(f"[RESUME: Local] Found checkpoint: {latest_ckpt} (Epoch {last_epoch})")
-            embedder.load_state_dict(torch.load(latest_ckpt, map_location="cpu"))
+            embedder.load_state_dict(torch.load(latest_ckpt, map_location="cpu", weights_only=True))
             start_epoch = last_epoch
         elif from_hf:
             hf_ckpt = download_from_hf("embedder_l1_8_final.pt", output_dir, repo_id=from_hf, token=hf_token)
             if hf_ckpt and hf_ckpt.exists():
                 print(f"[RESUME: Hugging Face] Loaded from {from_hf}: {hf_ckpt}")
-                embedder.load_state_dict(torch.load(hf_ckpt, map_location="cpu"))
+                embedder.load_state_dict(torch.load(hf_ckpt, map_location="cpu", weights_only=True))
                 start_epoch = 0
 
     embedder.to(device)
@@ -245,7 +245,6 @@ if __name__ == "__main__":
     parser.add_argument("--from-hf", default=None, help="Hugging Face repo ID to resume from")
     parser.add_argument("--push-to-hf", action="store_true", help="Push trained model to Hugging Face Hub")
     parser.add_argument("--hf-repo", default=None, help="Hugging Face repo ID to push to")
-    parser.add_argument("--hf-token", default=None, help="Hugging Face API token")
     args = parser.parse_args()
 
     train_embedder(
@@ -256,5 +255,5 @@ if __name__ == "__main__":
         from_hf=args.from_hf,
         push_to_hf=args.push_to_hf,
         hf_repo=args.hf_repo,
-        hf_token=args.hf_token
+        hf_token=None  # resolved from HF_TOKEN env / Kaggle Secrets
     )

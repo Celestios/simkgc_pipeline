@@ -1,0 +1,44 @@
+{
+  "system": "v1.2",
+  "date": "2026-12-29",
+  "total_size_mb_approx": 32.0,
+  "bar": {
+    "relation_mrr": 0.6154,
+    "relation_top1": 0.456,
+    "relation_top5": 0.819,
+    "relation_mrr_fa": 0.672,
+    "relation_mrr_en": 0.604,
+    "direction_accuracy": 0.867,
+    "manual_fa_core_mrr": 0.382,
+    "b_title_mrr": 0.152,
+    "seed_mrr": 0.381,
+    "gate_auroc_pooled": 0.7017,
+    "autocomplete_hits_at_10": 0.195,
+    "autocomplete_hits_at_1": 0.058
+  },
+  "ship_criteria": {
+    "test_mrr_min": "bar-0.002",
+    "gate_auroc_min": "bar-0.004",
+    "size_mb_max": 32,
+    "selection": "val+manual; test touched once"
+  },
+  "fixed_test": {
+    "related": 3244,
+    "en": 2694,
+    "fa": 550,
+    "none_random": 811,
+    "none_hard": 811,
+    "split": "concept-disjoint, split before inverse synthesis"
+  },
+  "fixtures": {
+    "seed_cases.jsonl": {
+      "rows": 24,
+      "sha256": "405b0f9b1eab7837345b63e4fde24ac3d0001b3e4a7e8b648050243a391dc617"
+    },
+    "fa_core_eval.jsonl": {
+      "rows": 354,
+      "sha256": "33f17501777877dce5bfe32aeb5af23eebf15abcaed3bb70bd08cac3d8e4d545"
+    }
+  },
+  "notes": "Any candidate (incl. RelationalCore revival) must beat the full bar at <=32 MB on fixed test + manual/B/seed slices. See docs/eval-protocol.md."
+}

@@ -26,7 +26,7 @@ def upload_all_assets(
 ):
     resolved_token = get_resolved_hf_token(token)
     if not resolved_token:
-        print("[ERROR] No Hugging Face token found. Provide --token or set HF_TOKEN environment variable.")
+        print("[ERROR] No Hugging Face token found. Set the HF_TOKEN environment variable.")
         sys.exit(1)
 
     base = Path(base_dir)
@@ -99,8 +99,8 @@ def upload_all_assets(
                 files_to_upload.append((export_file, export_file.name))
 
     if not files_to_upload:
-        print("[WARNING] No checkpoints or export files found on disk to upload.")
-        return
+        print("[ERROR] No checkpoints or export files found on disk to upload.")
+        sys.exit(1)
 
     # Upload all discovered files
     uploaded_count = 0
@@ -118,12 +118,14 @@ def upload_all_assets(
     print("\n" + "=" * 75)
     print(f"  [DONE] {uploaded_count}/{len(files_to_upload)} artifacts uploaded to: https://huggingface.co/{repo_id}")
     print("=" * 75)
+    if uploaded_count != len(files_to_upload):
+        print("[ERROR] Some uploads failed; see log above.")
+        sys.exit(1)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Upload checkpoints and exports to Hugging Face")
     parser.add_argument("--repo", default=DEFAULT_HF_REPO, help="Target Hugging Face repo ID")
-    parser.add_argument("--token", default=None, help="Hugging Face API write token")
     parser.add_argument("--dir", default=".", help="Base directory containing checkpoints/ and exports/")
     args = parser.parse_args()
 
-    upload_all_assets(repo_id=args.repo, token=args.token, base_dir=args.dir)
+    upload_all_assets(repo_id=args.repo, base_dir=args.dir)  # token from HF_TOKEN env only

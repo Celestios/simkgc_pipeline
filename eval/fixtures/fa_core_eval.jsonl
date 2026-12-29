@@ -1,0 +1,354 @@
+{"head": "سگ", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "اسب", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گاو", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گوسفند", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "بز", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شیر", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پلنگ", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گرگ", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "روباه", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خرگوش", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "موش", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "فیل", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "نهنگ", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شتر", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "الاغ", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خوک", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "میمون", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خرس", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آهو", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "زرافه", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دلفین", "tail": "پستاندار", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مار", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "قورباغه", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پروانه", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "زنبور", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مورچه", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "عنکبوت", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کوسه", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پنگوئن", "tail": "جانور", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مرغ", "tail": "پرنده", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "اردک", "tail": "پرنده", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "عقاب", "tail": "پرنده", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "جغد", "tail": "پرنده", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کبوتر", "tail": "پرنده", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سیب", "tail": "میوه", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پرتقال", "tail": "میوه", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "انگور", "tail": "میوه", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "هندوانه", "tail": "میوه", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خیار", "tail": "سبزی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گوجه فرنگی", "tail": "سبزی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سیب‌زمینی", "tail": "سبزی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پیاز", "tail": "سبزی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سیر", "tail": "سبزی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "هویج", "tail": "سبزی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "چای", "tail": "نوشیدنی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "قهوه", "tail": "نوشیدنی", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پزشک", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "معلم", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مهندس", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کشاورز", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "راننده", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آشپز", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "نویسنده", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شاعر", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "نقاش", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خواننده", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پلیس", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سرباز", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کارگر", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دانشجو", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "استاد", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "قاضی", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "وکیل", "tail": "انسان", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کاج", "tail": "درخت", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "بلوط", "tail": "درخت", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "رز", "tail": "گل", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "لاله", "tail": "گل", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آفتابگردان", "tail": "گل", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "نان", "tail": "غذا", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "برنج", "tail": "غذا", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پنیر", "tail": "غذا", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "تخم مرغ", "tail": "غذا", "relation": "IsA", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "چشم", "tail": "صورت", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "بینی", "tail": "صورت", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دهان", "tail": "صورت", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گوش", "tail": "سر", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "انگشت", "tail": "دست", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ناخن", "tail": "انگشت", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "قلب", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مغز", "tail": "سر", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ریه", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کبد", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "استخوان", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پوست", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مو", "tail": "سر", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دندان", "tail": "دهان", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "زبان", "tail": "دهان", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پا", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دست", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گردن", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شانه", "tail": "بدن", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "زانو", "tail": "پا", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "در", "tail": "خانه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پنجره", "tail": "خانه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سقف", "tail": "خانه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دیوار", "tail": "خانه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آشپزخانه", "tail": "خانه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "حمام", "tail": "خانه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "موتور", "tail": "خودرو", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "فرمان", "tail": "خودرو", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ترمز", "tail": "خودرو", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "صفحه", "tail": "کتاب", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "فصل", "tail": "کتاب", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "جلد", "tail": "کتاب", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "برگ", "tail": "درخت", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شاخه", "tail": "درخت", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ریشه", "tail": "درخت", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گل", "tail": "گیاه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دانه", "tail": "میوه", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "بال", "tail": "پرنده", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شاخ", "tail": "گاو", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سم", "tail": "اسب", "relation": "PartOf", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "هواپیما", "tail": "بال", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کشتی", "tail": "بادبان", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ساعت", "tail": "عقربه", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کفش", "tail": "بند", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پیراهن", "tail": "دکمه", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شلوار", "tail": "جیب", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کیف", "tail": "زیپ", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "بدن", "tail": "سر", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "شهر", "tail": "خیابان", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "باغ", "tail": "گل", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "جنگل", "tail": "درخت", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مدرسه", "tail": "کلاس", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "کتابخانه", "tail": "کتاب", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "پارک", "tail": "درخت", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "اتوبوس", "tail": "صندلی", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "رستوران", "tail": "میز", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "هتل", "tail": "اتاق", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خانه", "tail": "اتاق", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گل", "tail": "برگ", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "گیاه", "tail": "ریشه", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ماهی", "tail": "دم", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سگ", "tail": "دم", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دوچرخه", "tail": "زنگ", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "تلفن", "tail": "صفحه نمایش", "relation": "HasPart", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "باران", "tail": "سیل", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آتش", "tail": "دود", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آتش", "tail": "گرما", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خورشید", "tail": "گرما", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خورشید", "tail": "نور", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "باد", "tail": "موج", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "زلزله", "tail": "خرابی", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خشکسالی", "tail": "قحطی", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سیگار", "tail": "سرطان", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "الکل", "tail": "مستی", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ورزش", "tail": "سلامتی", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "خواب", "tail": "استراحت", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "غذا", "tail": "انرژی", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سرما", "tail": "یخ", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "عفونت", "tail": "تب", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "باکتری", "tail": "عفونت", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سم", "tail": "مرگ", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "تصادف", "tail": "درد", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "سقوط", "tail": "شکستگی", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "مطالعه", "tail": "یادگیری", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "تمرین", "tail": "مهارت", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "تبلیغات", "tail": "فروش", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "تورم", "tail": "فقر", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "بیکاری", "tail": "فقر", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "جنگ", "tail": "مرگ", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آلودگی", "tail": "سرطان", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "دود", "tail": "آلودگی", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "ابر", "tail": "باران", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "برف", "tail": "سرما", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "طوفان", "tail": "موج", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "باران", "tail": "رشد", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "نور", "tail": "رشد", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "آب", "tail": "رشد", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "فشار", "tail": "درد", "relation": "Causes", "lang": "fa", "source": "manual_curated_2026-12-29", "slice": "manual"}
+{"head": "امروز", "tail": "کریسمس", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "today", "src_tail": "christmas", "src_relation": "IsA", "cos_head": 0.9594, "cos_tail": 0.9539}
+{"head": "من", "tail": "خدا", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "who", "src_tail": "god", "src_relation": "IsA", "cos_head": 0.9542, "cos_tail": 0.9474}
+{"head": "هفته", "tail": "وقت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "week", "src_tail": "time", "src_relation": "IsA", "cos_head": 0.9496, "cos_tail": 0.9456}
+{"head": "تلفن موبایل", "tail": "کامپیوتر", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "mobile phone", "src_tail": "computer", "src_relation": "IsA", "cos_head": 0.9486, "cos_tail": 0.9443}
+{"head": "گوش دادن", "tail": "سکوت", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "listening", "src_tail": "silence", "src_relation": "Causes", "cos_head": 0.9435, "cos_tail": 0.9502}
+{"head": "کمک کردن", "tail": "رضایت", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "helping", "src_tail": "satisfaction", "src_relation": "Causes", "cos_head": 0.9428, "cos_tail": 0.9606}
+{"head": "حفاظت کردن", "tail": "کمک کردن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "protecting", "src_tail": "helping", "src_relation": "IsA", "cos_head": 0.948, "cos_tail": 0.9428}
+{"head": "وقت", "tail": "تجربه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "time", "src_tail": "experience", "src_relation": "IsA", "cos_head": 0.9456, "cos_tail": 0.9419}
+{"head": "زندگی", "tail": "تجربه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "life", "src_tail": "experience", "src_relation": "IsA", "cos_head": 0.9435, "cos_tail": 0.9419}
+{"head": "خدا", "tail": "مذہب", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "god", "src_tail": "religion", "src_relation": "PartOf", "cos_head": 0.9474, "cos_tail": 0.9416}
+{"head": "گذشته", "tail": "زندگی", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "past", "src_tail": "life", "src_relation": "PartOf", "cos_head": 0.9412, "cos_tail": 0.9435}
+{"head": "گذشته", "tail": "وقت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "past", "src_tail": "time", "src_relation": "IsA", "cos_head": 0.9412, "cos_tail": 0.9456}
+{"head": "تعریف", "tail": "توضیح", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "definition", "src_tail": "explanation", "src_relation": "IsA", "cos_head": 0.9591, "cos_tail": 0.9395}
+{"head": "قدیمی", "tail": "گذشته", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "old", "src_tail": "past", "src_relation": "IsA", "cos_head": 0.9389, "cos_tail": 0.9412}
+{"head": "گفتگو کردن", "tail": "صحبت کردن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "having conversation", "src_tail": "talking", "src_relation": "Causes", "cos_head": 0.937, "cos_tail": 0.9401}
+{"head": "استراتژی", "tail": "شرکت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "strategy", "src_tail": "company", "src_relation": "IsA", "cos_head": 0.9367, "cos_tail": 0.9379}
+{"head": "مشکل", "tail": "درخواست", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "problem", "src_tail": "request", "src_relation": "IsA", "cos_head": 0.9576, "cos_tail": 0.9367}
+{"head": "گریه کردن", "tail": "زندگی", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "crying", "src_tail": "life", "src_relation": "PartOf", "cos_head": 0.9365, "cos_tail": 0.9435}
+{"head": "تمیز کردن", "tail": "پیشرفت کردن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "cleaning", "src_tail": "progressing", "src_relation": "IsA", "cos_head": 0.9348, "cos_tail": 0.9384}
+{"head": "محیط", "tail": "سایت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "environment", "src_tail": "site", "src_relation": "IsA", "cos_head": 0.9368, "cos_tail": 0.9342}
+{"head": "دوسرا", "tail": "دقیقه", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "second", "src_tail": "minute", "src_relation": "PartOf", "cos_head": 0.9397, "cos_tail": 0.9341}
+{"head": "پرسش کردن", "tail": "درخواست", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "questioning", "src_tail": "request", "src_relation": "IsA", "cos_head": 0.9339, "cos_tail": 0.9367}
+{"head": "تصادم", "tail": "حادث", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "collision", "src_tail": "accident", "src_relation": "IsA", "cos_head": 0.9334, "cos_tail": 0.969}
+{"head": "انبوه مردم", "tail": "گروه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "many people", "src_tail": "group", "src_relation": "IsA", "cos_head": 0.9477, "cos_tail": 0.9328}
+{"head": "رقابت کردن", "tail": "استرس", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "competing", "src_tail": "stress", "src_relation": "Causes", "cos_head": 0.9359, "cos_tail": 0.9324}
+{"head": "گفتگو کردن", "tail": "عدم توافق", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "having conversation", "src_tail": "disagreement", "src_relation": "Causes", "cos_head": 0.937, "cos_tail": 0.9314}
+{"head": "هنا", "tail": "شرکت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "here", "src_tail": "company", "src_relation": "IsA", "cos_head": 0.9314, "cos_tail": 0.9379}
+{"head": "دفاع", "tail": "تیم", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "defense", "src_tail": "team", "src_relation": "IsA", "cos_head": 0.9358, "cos_tail": 0.9313}
+{"head": "بازیکن", "tail": "تیم", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "player", "src_tail": "team", "src_relation": "PartOf", "cos_head": 0.9429, "cos_tail": 0.9313}
+{"head": "تیم", "tail": "گروه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "team", "src_tail": "group", "src_relation": "IsA", "cos_head": 0.9313, "cos_tail": 0.9328}
+{"head": "دوستان", "tail": "برنامه تلویزیونی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "friends", "src_tail": "television show", "src_relation": "IsA", "cos_head": 0.9444, "cos_tail": 0.931}
+{"head": "امروز", "tail": "برنامه تلویزیونی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "today", "src_tail": "television show", "src_relation": "IsA", "cos_head": 0.9594, "cos_tail": 0.931}
+{"head": "قتل", "tail": "خشونت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "murder", "src_tail": "violence", "src_relation": "IsA", "cos_head": 0.9543, "cos_tail": 0.9293}
+{"head": "رفتن به سر کار", "tail": "استرس", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "going to work", "src_tail": "stress", "src_relation": "Causes", "cos_head": 0.9288, "cos_tail": 0.9324}
+{"head": "دسترسی", "tail": "شرکت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "access", "src_tail": "company", "src_relation": "IsA", "cos_head": 0.9283, "cos_tail": 0.9379}
+{"head": "فاصله", "tail": "اندازه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "distance", "src_tail": "size", "src_relation": "IsA", "cos_head": 0.9599, "cos_tail": 0.9282}
+{"head": "تشکر کردن", "tail": "شکریہ", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "thanking", "src_tail": "thank", "src_relation": "Causes", "cos_head": 0.9277, "cos_tail": 0.9325}
+{"head": "سال", "tail": "هفته", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "year", "src_tail": "week", "src_relation": "IsA", "cos_head": 0.9271, "cos_tail": 0.9496}
+{"head": "هفته", "tail": "سال", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "week", "src_tail": "year", "src_relation": "PartOf", "cos_head": 0.9496, "cos_tail": 0.9271}
+{"head": "مثال", "tail": "اطلاعات", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "example", "src_tail": "information", "src_relation": "IsA", "cos_head": 0.9669, "cos_tail": 0.9259}
+{"head": "تعریف", "tail": "اطلاعات", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "definition", "src_tail": "information", "src_relation": "IsA", "cos_head": 0.9591, "cos_tail": 0.9259}
+{"head": "ایستادن", "tail": "لیست", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "standing", "src_tail": "list", "src_relation": "IsA", "cos_head": 0.9245, "cos_tail": 0.9273}
+{"head": "حفاظت کردن", "tail": "رویداد", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "protecting", "src_tail": "event", "src_relation": "IsA", "cos_head": 0.948, "cos_tail": 0.9237}
+{"head": "شروع", "tail": "رویداد", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "starting", "src_tail": "event", "src_relation": "IsA", "cos_head": 0.9455, "cos_tail": 0.9237}
+{"head": "گریه کردن", "tail": "رویداد", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "crying", "src_tail": "event", "src_relation": "IsA", "cos_head": 0.9365, "cos_tail": 0.9237}
+{"head": "نقاشی", "tail": "انځور", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "painting", "src_tail": "image", "src_relation": "IsA", "cos_head": 0.9352, "cos_tail": 0.9226}
+{"head": "مذہب", "tail": "فرهنگ", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "religion", "src_tail": "culture", "src_relation": "PartOf", "cos_head": 0.9416, "cos_tail": 0.9226}
+{"head": "توقف", "tail": "پایان", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "stop", "src_tail": "ending", "src_relation": "IsA", "cos_head": 0.9296, "cos_tail": 0.9225}
+{"head": "فیلم ترسناک", "tail": "فیلم", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "horror movie", "src_tail": "movie", "src_relation": "IsA", "cos_head": 0.9222, "cos_tail": 0.9302}
+{"head": "راه رفتن", "tail": "حرکت کردن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "walking", "src_tail": "moving", "src_relation": "Causes", "cos_head": 0.936, "cos_tail": 0.922}
+{"head": "سفر کردن", "tail": "حرکت کردن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "traveling", "src_tail": "moving", "src_relation": "Causes", "cos_head": 0.9478, "cos_tail": 0.922}
+{"head": "دوستان", "tail": "مردم", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "friends", "src_tail": "people", "src_relation": "IsA", "cos_head": 0.9444, "cos_tail": 0.9215}
+{"head": "مردم", "tail": "گروه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "people", "src_tail": "group", "src_relation": "IsA", "cos_head": 0.9215, "cos_tail": 0.9328}
+{"head": "مردم", "tail": "رقصیدن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "people", "src_tail": "dancing", "src_relation": "IsA", "cos_head": 0.9215, "cos_tail": 0.9269}
+{"head": "کمک کردن", "tail": "زړه", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "helping", "src_tail": "heart", "src_relation": "Causes", "cos_head": 0.9428, "cos_tail": 0.9214}
+{"head": "پروژه", "tail": "پلان", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "project", "src_tail": "plan", "src_relation": "IsA", "cos_head": 0.9214, "cos_tail": 0.9262}
+{"head": "گیتاریست", "tail": "موسیقیدان", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "guitarist", "src_tail": "musician", "src_relation": "IsA", "cos_head": 0.9213, "cos_tail": 0.9358}
+{"head": "موسیقیدان", "tail": "گیتاریست", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "musician", "src_tail": "guitarist", "src_relation": "IsA", "cos_head": 0.9358, "cos_tail": 0.9213}
+{"head": "نقاشی", "tail": "زیبایی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "painting", "src_tail": "beauty", "src_relation": "Causes", "cos_head": 0.9352, "cos_tail": 0.9206}
+{"head": "زیبایی", "tail": "مظهر", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "beauty", "src_tail": "appearance", "src_relation": "IsA", "cos_head": 0.9206, "cos_tail": 0.9274}
+{"head": "پلان", "tail": "ایده", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "plan", "src_tail": "idea", "src_relation": "IsA", "cos_head": 0.9262, "cos_tail": 0.9196}
+{"head": "معنی", "tail": "ایده", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "meaning", "src_tail": "idea", "src_relation": "IsA", "cos_head": 0.9622, "cos_tail": 0.9196}
+{"head": "پیشنهاد", "tail": "ایده", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "suggestion", "src_tail": "idea", "src_relation": "IsA", "cos_head": 0.9198, "cos_tail": 0.9196}
+{"head": "فرهنگ", "tail": "جامعه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "culture", "src_tail": "society", "src_relation": "IsA", "cos_head": 0.9226, "cos_tail": 0.9195}
+{"head": "عذر", "tail": "دفاع", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "apology", "src_tail": "defense", "src_relation": "IsA", "cos_head": 0.9193, "cos_tail": 0.9358}
+{"head": "عذر", "tail": "مثال", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "apology", "src_tail": "example", "src_relation": "IsA", "cos_head": 0.9193, "cos_tail": 0.9669}
+{"head": "موافق بودن", "tail": "مشکل", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "agreeing with", "src_tail": "problem", "src_relation": "Causes", "cos_head": 0.9192, "cos_tail": 0.9576}
+{"head": "فهرست سیاه", "tail": "لیست", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "blacklist", "src_tail": "list", "src_relation": "IsA", "cos_head": 0.9187, "cos_tail": 0.9273}
+{"head": "ما", "tail": "برنامه تلویزیونی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "what", "src_tail": "television show", "src_relation": "IsA", "cos_head": 0.9186, "cos_tail": 0.931}
+{"head": "اسلام", "tail": "مذہب", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "islam", "src_tail": "religion", "src_relation": "PartOf", "cos_head": 0.9185, "cos_tail": 0.9416}
+{"head": "تصادم", "tail": "تماس", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "collision", "src_tail": "contact", "src_relation": "IsA", "cos_head": 0.9334, "cos_tail": 0.9182}
+{"head": "تاثیر", "tail": "تماس", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "impact", "src_tail": "contact", "src_relation": "IsA", "cos_head": 0.9236, "cos_tail": 0.9182}
+{"head": "سفر کردن", "tail": "حرکت", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "traveling", "src_tail": "movement", "src_relation": "Causes", "cos_head": 0.9478, "cos_tail": 0.9182}
+{"head": "راه رفتن", "tail": "حرکت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "walking", "src_tail": "movement", "src_relation": "IsA", "cos_head": 0.936, "cos_tail": 0.9182}
+{"head": "حمل و نقل", "tail": "حرکت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "transportation", "src_tail": "movement", "src_relation": "IsA", "cos_head": 0.9285, "cos_tail": 0.9182}
+{"head": "قتل", "tail": "کشتن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "murder", "src_tail": "killing", "src_relation": "IsA", "cos_head": 0.9543, "cos_tail": 0.9179}
+{"head": "کشتن", "tail": "پایان", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "killing", "src_tail": "ending", "src_relation": "IsA", "cos_head": 0.9179, "cos_tail": 0.9225}
+{"head": "هجوم", "tail": "خشونت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "attack", "src_tail": "violence", "src_relation": "IsA", "cos_head": 0.9177, "cos_tail": 0.9293}
+{"head": "خوردن", "tail": "رضایت", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "eating", "src_tail": "satisfaction", "src_relation": "Causes", "cos_head": 0.9171, "cos_tail": 0.9606}
+{"head": "نقاشی", "tail": "احساسات", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "painting", "src_tail": "emotions", "src_relation": "Causes", "cos_head": 0.9352, "cos_tail": 0.9169}
+{"head": "تشکر کردن", "tail": "لبخند", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "thanking", "src_tail": "smile", "src_relation": "Causes", "cos_head": 0.9277, "cos_tail": 0.9167}
+{"head": "کشتن", "tail": "آزادی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "killing", "src_tail": "freedom", "src_relation": "Causes", "cos_head": 0.9179, "cos_tail": 0.9162}
+{"head": "بیمه", "tail": "امنیت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "insurance", "src_tail": "security", "src_relation": "IsA", "cos_head": 0.9159, "cos_tail": 0.9501}
+{"head": "خوردن", "tail": "مصرف کردن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "eating", "src_tail": "consuming", "src_relation": "IsA", "cos_head": 0.9171, "cos_tail": 0.9155}
+{"head": "تقسیم", "tail": "جدا شدن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "division", "src_tail": "separation", "src_relation": "IsA", "cos_head": 0.9153, "cos_tail": 0.9164}
+{"head": "دعا کردن", "tail": "موفقیت", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "praying", "src_tail": "success", "src_relation": "Causes", "cos_head": 0.9151, "cos_tail": 0.9429}
+{"head": "دعا کردن", "tail": "آرامش بخش", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "praying", "src_tail": "calming", "src_relation": "Causes", "cos_head": 0.9151, "cos_tail": 0.9298}
+{"head": "برنامه نویسی", "tail": "نشاط", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "programming", "src_tail": "activity", "src_relation": "IsA", "cos_head": 0.9247, "cos_tail": 0.9151}
+{"head": "استفاده", "tail": "نشاط", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "use", "src_tail": "activity", "src_relation": "IsA", "cos_head": 0.9557, "cos_tail": 0.9151}
+{"head": "گوش دادن", "tail": "نشاط", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "listening", "src_tail": "activity", "src_relation": "IsA", "cos_head": 0.9435, "cos_tail": 0.9151}
+{"head": "مغربی", "tail": "موسیقی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "western", "src_tail": "music", "src_relation": "IsA", "cos_head": 0.9134, "cos_tail": 0.963}
+{"head": "طبیعت", "tail": "نوع", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "nature", "src_tail": "type", "src_relation": "IsA", "cos_head": 0.9445, "cos_tail": 0.9131}
+{"head": "بیوگرافی", "tail": "تاریخچه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "biography", "src_tail": "history", "src_relation": "IsA", "cos_head": 0.9319, "cos_tail": 0.9129}
+{"head": "زندانی سیاسی", "tail": "زندانی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "political prisoner", "src_tail": "prisoner", "src_relation": "IsA", "cos_head": 0.9422, "cos_tail": 0.9128}
+{"head": "نماز", "tail": "درخواست", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "prayer", "src_tail": "request", "src_relation": "IsA", "cos_head": 0.9127, "cos_tail": 0.9367}
+{"head": "کاهش", "tail": "فرآیند", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "decrease", "src_tail": "process", "src_relation": "IsA", "cos_head": 0.9124, "cos_tail": 0.9368}
+{"head": "سابق", "tail": "نخستین", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "former", "src_tail": "first", "src_relation": "IsA", "cos_head": 0.945, "cos_tail": 0.9121}
+{"head": "موسیقی", "tail": "هدیه", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "music", "src_tail": "gift", "src_relation": "IsA", "cos_head": 0.963, "cos_tail": 0.9121}
+{"head": "اجتماع", "tail": "گردآمدن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "meeting", "src_tail": "gathering", "src_relation": "IsA", "cos_head": 0.912, "cos_tail": 0.9298}
+{"head": "سرعه الضوء", "tail": "سرعت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "speed of light", "src_tail": "speed", "src_relation": "IsA", "cos_head": 0.9118, "cos_tail": 0.951}
+{"head": "اسپم", "tail": "ایمیل", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "spam", "src_tail": "email", "src_relation": "IsA", "cos_head": 0.9118, "cos_tail": 0.9498}
+{"head": "امنیت", "tail": "احتیاطی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "security", "src_tail": "precaution", "src_relation": "IsA", "cos_head": 0.9501, "cos_tail": 0.9116}
+{"head": "اطلاعات", "tail": "اتهام", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "information", "src_tail": "accusation", "src_relation": "IsA", "cos_head": 0.9259, "cos_tail": 0.9114}
+{"head": "موافق بودن", "tail": "پذیرش", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "agreeing with", "src_tail": "acceptance", "src_relation": "Causes", "cos_head": 0.9192, "cos_tail": 0.9112}
+{"head": "حقیقت", "tail": "ما", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "truth", "src_tail": "what", "src_relation": "IsA", "cos_head": 0.9108, "cos_tail": 0.9186}
+{"head": "هجوم", "tail": "انتقاد کردن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "attack", "src_tail": "criticism", "src_relation": "IsA", "cos_head": 0.9177, "cos_tail": 0.9092}
+{"head": "تصویربرداری", "tail": "عکاسی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "filming", "src_tail": "photography", "src_relation": "IsA", "cos_head": 0.9114, "cos_tail": 0.9092}
+{"head": "عکاسی", "tail": "فرآیند", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "photography", "src_tail": "process", "src_relation": "IsA", "cos_head": 0.9092, "cos_tail": 0.9368}
+{"head": "جانشینی", "tail": "جایگزین", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "successor", "src_tail": "substitute", "src_relation": "IsA", "cos_head": 0.909, "cos_tail": 0.936}
+{"head": "ماوس", "tail": "کامپیوتر", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "mouse", "src_tail": "computer", "src_relation": "PartOf", "cos_head": 0.9081, "cos_tail": 0.9443}
+{"head": "گریه کردن", "tail": "بهتر", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "crying", "src_tail": "better", "src_relation": "Causes", "cos_head": 0.9365, "cos_tail": 0.9075}
+{"head": "جایگزین", "tail": "برابر", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "substitute", "src_tail": "equivalent", "src_relation": "IsA", "cos_head": 0.936, "cos_tail": 0.9056}
+{"head": "گفتگو کردن", "tail": "جالب", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "having conversation", "src_tail": "interesting", "src_relation": "Causes", "cos_head": 0.937, "cos_tail": 0.9055}
+{"head": "جراحی پلاستیک", "tail": "پیشرفت کردن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "plastic surgery", "src_tail": "progressing", "src_relation": "IsA", "cos_head": 0.9054, "cos_tail": 0.9384}
+{"head": "شغل", "tail": "استرس", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "job", "src_tail": "stress", "src_relation": "Causes", "cos_head": 0.9052, "cos_tail": 0.9324}
+{"head": "آب معدنی", "tail": "آب آشامیدنی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "mineral water", "src_tail": "drinking water", "src_relation": "IsA", "cos_head": 0.9075, "cos_tail": 0.9046}
+{"head": "کاغذ", "tail": "اختراع", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "paper", "src_tail": "invention", "src_relation": "IsA", "cos_head": 0.9046, "cos_tail": 0.9051}
+{"head": "کاغذ", "tail": "مقاله", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "paper", "src_tail": "article", "src_relation": "IsA", "cos_head": 0.9046, "cos_tail": 0.9089}
+{"head": "سلام کردن", "tail": "افتتاحی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "salutation", "src_tail": "opening", "src_relation": "IsA", "cos_head": 0.9231, "cos_tail": 0.9045}
+{"head": "توزیع", "tail": "تجارت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "distribution", "src_tail": "commerce", "src_relation": "IsA", "cos_head": 0.9418, "cos_tail": 0.9039}
+{"head": "حمل و نقل", "tail": "تجارت", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "transportation", "src_tail": "commerce", "src_relation": "PartOf", "cos_head": 0.9285, "cos_tail": 0.9039}
+{"head": "خروج اضطراری", "tail": "خروج", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "emergency exit", "src_tail": "exit", "src_relation": "IsA", "cos_head": 0.9326, "cos_tail": 0.9036}
+{"head": "خروج", "tail": "افتتاحی", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "exit", "src_tail": "opening", "src_relation": "IsA", "cos_head": 0.9036, "cos_tail": 0.9045}
+{"head": "مشکل", "tail": "سوال", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "problem", "src_tail": "question", "src_relation": "IsA", "cos_head": 0.9576, "cos_tail": 0.9032}
+{"head": "سوال", "tail": "پرسش کردن", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "question", "src_tail": "questioning", "src_relation": "IsA", "cos_head": 0.9032, "cos_tail": 0.9339}
+{"head": "جنازه", "tail": "لیست", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "necrology", "src_tail": "list", "src_relation": "IsA", "cos_head": 0.9025, "cos_tail": 0.9273}
+{"head": "بمب هیدروژنی", "tail": "بمب", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "hydrogen bomb", "src_tail": "bomb", "src_relation": "IsA", "cos_head": 0.9093, "cos_tail": 0.9024}
+{"head": "امضاء", "tail": "نام", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "signature", "src_tail": "name", "src_relation": "IsA", "cos_head": 0.9241, "cos_tail": 0.9019}
+{"head": "تجربه", "tail": "نام", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "experience", "src_tail": "name", "src_relation": "IsA", "cos_head": 0.9419, "cos_tail": 0.9019}
+{"head": "عنوان", "tail": "نام", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "title", "src_tail": "name", "src_relation": "IsA", "cos_head": 0.9136, "cos_tail": 0.9019}
+{"head": "کامپیوتر", "tail": "احمق", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "computer", "src_tail": "dumb", "src_relation": "IsA", "cos_head": 0.9443, "cos_tail": 0.9018}
+{"head": "کراتین", "tail": "پلیمر", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "keratin", "src_tail": "polymer", "src_relation": "IsA", "cos_head": 0.9097, "cos_tail": 0.9016}
+{"head": "کمونیسم", "tail": "حکومت", "relation": "IsA", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "communism", "src_tail": "government", "src_relation": "IsA", "cos_head": 0.9011, "cos_tail": 0.9392}
+{"head": "روما", "tail": "ایتالیا", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "rome", "src_tail": "italy", "src_relation": "PartOf", "cos_head": 0.9103, "cos_tail": 0.9006}
+{"head": "نیمه شب", "tail": "شب", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "midnight", "src_tail": "night", "src_relation": "PartOf", "cos_head": 0.8999, "cos_tail": 0.9127}
+{"head": "بیرون آمدن", "tail": "خۆشی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "going out", "src_tail": "happiness", "src_relation": "Causes", "cos_head": 0.9221, "cos_tail": 0.8991}
+{"head": "رقصیدن", "tail": "خۆشی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "dancing", "src_tail": "happiness", "src_relation": "Causes", "cos_head": 0.9269, "cos_tail": 0.8991}
+{"head": "لبخند زدن", "tail": "خۆشی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "smiling", "src_tail": "happiness", "src_relation": "Causes", "cos_head": 0.9216, "cos_tail": 0.8991}
+{"head": "چهره", "tail": "میں", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "face", "src_tail": "me", "src_relation": "PartOf", "cos_head": 0.8983, "cos_tail": 0.9013}
+{"head": "خرج کردن", "tail": "خرید کردن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "spending money", "src_tail": "buying things", "src_relation": "Causes", "cos_head": 0.8983, "cos_tail": 0.955}
+{"head": "خرج کردن", "tail": "بدهی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "spending money", "src_tail": "debt", "src_relation": "Causes", "cos_head": 0.8983, "cos_tail": 0.9393}
+{"head": "خرج کردن", "tail": "رضایت", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "spending money", "src_tail": "satisfaction", "src_relation": "Causes", "cos_head": 0.8983, "cos_tail": 0.9606}
+{"head": "صحنه", "tail": "فیلم", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "scene", "src_tail": "movie", "src_relation": "PartOf", "cos_head": 0.8895, "cos_tail": 0.9302}
+{"head": "دروغ گفتن", "tail": "شرم", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "lying", "src_tail": "shame", "src_relation": "Causes", "cos_head": 0.8879, "cos_tail": 0.9094}
+{"head": "ویژگی", "tail": "طبیعت", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "characteristic", "src_tail": "nature", "src_relation": "PartOf", "cos_head": 0.8868, "cos_tail": 0.9445}
+{"head": "میل", "tail": "اینچ", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "mil", "src_tail": "inch", "src_relation": "PartOf", "cos_head": 0.9206, "cos_tail": 0.8845}
+{"head": "دروغ گفتن", "tail": "تردید", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "lying", "src_tail": "doubt", "src_relation": "Causes", "cos_head": 0.8879, "cos_tail": 0.8842}
+{"head": "عازم شدن", "tail": "گم کردن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "going somewhere", "src_tail": "get lost", "src_relation": "Causes", "cos_head": 0.8823, "cos_tail": 0.9047}
+{"head": "سفر کردن", "tail": "عازم شدن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "traveling", "src_tail": "going somewhere", "src_relation": "Causes", "cos_head": 0.9478, "cos_tail": 0.8823}
+{"head": "میانسالی", "tail": "بزرگسالی", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "middle age", "src_tail": "adulthood", "src_relation": "PartOf", "cos_head": 0.9033, "cos_tail": 0.8818}
+{"head": "آبشار", "tail": "رودخانه", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "waterfall", "src_tail": "river", "src_relation": "PartOf", "cos_head": 0.8805, "cos_tail": 0.8854}
+{"head": "ادعا", "tail": "ثبت اختراع", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "claim", "src_tail": "patent", "src_relation": "PartOf", "cos_head": 0.8796, "cos_tail": 0.8839}
+{"head": "جنوبی", "tail": "ایالات متحده آمریکا", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "south", "src_tail": "united states", "src_relation": "PartOf", "cos_head": 0.8791, "cos_tail": 0.9086}
+{"head": "شیشه", "tail": "عینک آفتابی", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "glass", "src_tail": "eyeglasses", "src_relation": "PartOf", "cos_head": 0.8787, "cos_tail": 0.879}
+{"head": "استنشاق", "tail": "نفس کشیدن", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "inhalation", "src_tail": "breathing", "src_relation": "PartOf", "cos_head": 0.8762, "cos_tail": 0.9292}
+{"head": "ہندوستان", "tail": "اسیا", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "india", "src_tail": "asia", "src_relation": "PartOf", "cos_head": 0.9139, "cos_tail": 0.8732}
+{"head": "چین", "tail": "اسیا", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "china", "src_tail": "asia", "src_relation": "PartOf", "cos_head": 0.9009, "cos_tail": 0.8732}
+{"head": "سوریه", "tail": "اسیا", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "syria", "src_tail": "asia", "src_relation": "PartOf", "cos_head": 0.8856, "cos_tail": 0.8732}
+{"head": "مسئولیت", "tail": "شخصیت", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "responsibility", "src_tail": "character", "src_relation": "PartOf", "cos_head": 0.936, "cos_tail": 0.8729}
+{"head": "شمالی", "tail": "ایالات متحده آمریکا", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "north", "src_tail": "united states", "src_relation": "PartOf", "cos_head": 0.8722, "cos_tail": 0.9086}
+{"head": "خواندن", "tail": "انگلستان", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "reading", "src_tail": "england", "src_relation": "PartOf", "cos_head": 0.9166, "cos_tail": 0.8702}
+{"head": "انگلستان", "tail": "انگلیس", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "england", "src_tail": "uk", "src_relation": "PartOf", "cos_head": 0.8702, "cos_tail": 0.8821}
+{"head": "بالانس", "tail": "حساب", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "balance", "src_tail": "account", "src_relation": "PartOf", "cos_head": 0.8744, "cos_tail": 0.87}
+{"head": "موافق بودن", "tail": "قرارداد", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "agreeing with", "src_tail": "contract", "src_relation": "Causes", "cos_head": 0.9192, "cos_tail": 0.8698}
+{"head": "طبخ", "tail": "خوردن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "cooking", "src_tail": "eating", "src_relation": "Causes", "cos_head": 0.869, "cos_tail": 0.9171}
+{"head": "عشق", "tail": "ازدواج", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "love", "src_tail": "marriage", "src_relation": "Causes", "cos_head": 0.8683, "cos_tail": 0.9189}
+{"head": "بوسیدن", "tail": "عشق", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "kissing", "src_tail": "love", "src_relation": "Causes", "cos_head": 0.8812, "cos_tail": 0.8683}
+{"head": "تاوان دادن", "tail": "انتقام گرفتن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "punishing", "src_tail": "revenge", "src_relation": "Causes", "cos_head": 0.8679, "cos_tail": 0.914}
+{"head": "شامگاه", "tail": "شب", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "evening", "src_tail": "night", "src_relation": "PartOf", "cos_head": 0.8676, "cos_tail": 0.9127}
+{"head": "رقابت کردن", "tail": "دشمنی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "competing", "src_tail": "enemies", "src_relation": "Causes", "cos_head": 0.9359, "cos_tail": 0.8657}
+{"head": "قانون", "tail": "نظریه", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "law", "src_tail": "theory", "src_relation": "PartOf", "cos_head": 0.8636, "cos_tail": 0.8858}
+{"head": "افسردگی", "tail": "کاهش فعالیت", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "depression", "src_tail": "inactivity", "src_relation": "Causes", "cos_head": 0.871, "cos_tail": 0.8629}
+{"head": "متصل کننده", "tail": "کابل", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "connector", "src_tail": "cable", "src_relation": "PartOf", "cos_head": 0.8697, "cos_tail": 0.8625}
+{"head": "مواد نفتی", "tail": "آسفالت", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "petroleum", "src_tail": "asphalt", "src_relation": "PartOf", "cos_head": 0.8608, "cos_tail": 0.9478}
+{"head": "اجرا نمایش", "tail": "اقدامات", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "performing", "src_tail": "action", "src_relation": "Causes", "cos_head": 0.8615, "cos_tail": 0.8589}
+{"head": "قسمت", "tail": "سریال", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "episode", "src_tail": "serial", "src_relation": "PartOf", "cos_head": 0.8583, "cos_tail": 0.8805}
+{"head": "بازار سهام", "tail": "اقتصاد", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "stock market", "src_tail": "economy", "src_relation": "PartOf", "cos_head": 0.8541, "cos_tail": 0.9228}
+{"head": "فرضیه", "tail": "نظریه", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "hypothesis", "src_tail": "theory", "src_relation": "PartOf", "cos_head": 0.8539, "cos_tail": 0.8858}
+{"head": "نفس کشیدن", "tail": "سرفه کردن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "breathing", "src_tail": "coughing", "src_relation": "Causes", "cos_head": 0.9292, "cos_tail": 0.8521}
+{"head": "رقابت کردن", "tail": "تعدی", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "competing", "src_tail": "aggression", "src_relation": "Causes", "cos_head": 0.9359, "cos_tail": 0.8513}
+{"head": "بار", "tail": "دادگاه", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "bar", "src_tail": "court", "src_relation": "PartOf", "cos_head": 0.8511, "cos_tail": 0.8801}
+{"head": "گرم کردن", "tail": "جوشیدن", "relation": "Causes", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "heating", "src_tail": "boiling", "src_relation": "Causes", "cos_head": 0.9022, "cos_tail": 0.8507}
+{"head": "اساس", "tail": "ترانزیستور", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "base", "src_tail": "transistor", "src_relation": "PartOf", "cos_head": 0.8695, "cos_tail": 0.8506}
+{"head": "جمع کننده", "tail": "ترانزیستور", "relation": "PartOf", "lang": "fa", "source": "conceptnet_en_reserved_translated_eval", "slice": "translated", "src_head": "collector", "src_tail": "transistor", "src_relation": "PartOf", "cos_head": 0.8722, "cos_tail": 0.8506}

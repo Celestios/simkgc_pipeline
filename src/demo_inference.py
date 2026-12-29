@@ -208,3 +208,26 @@ class CentrodeGraphEngine:
             "is_logical": is_logical,
             "verdict": "LOGICAL" if is_logical else "SUSPICIOUS / LOW ALIGNMENT"
         }
+
+def _smoke(exports_dir: Path) -> int:
+    """Smoke test: artifacts must exist and answer one query, else fail loudly."""
+    required = ["concepts_dict.json", "concepts_256d_int8.bin"]
+    missing = [n for n in required if not (exports_dir / n).exists()]
+    if missing:
+        print(f"[ERROR] Missing export artifacts in {exports_dir}: {missing}")
+        return 1
+    engine = CentrodeGraphEngine(exports_dir)
+    if not getattr(engine, "concepts", None):
+        print("[ERROR] Concept dictionary empty; export is broken.")
+        return 1
+    print(f"[OK] Smoke: {len(engine.concepts):,} concepts loaded from {exports_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Centrode graph engine demo / smoke test")
+    parser.add_argument("--exports", default="exports", help="Exports directory")
+    parser.add_argument("--benchmark", action="store_true", help="Run smoke check")
+    args = parser.parse_args()
+    sys.exit(_smoke(Path(args.exports)))

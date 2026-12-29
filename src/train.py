@@ -145,7 +145,7 @@ def train():
     if chk_file.exists():
         try:
             raw_model = model.module if hasattr(model, "module") else model
-            raw_model.load_state_dict(torch.load(chk_file, map_location="cpu"))
+            raw_model.load_state_dict(torch.load(chk_file, map_location="cpu", weights_only=True))
             if meta_file.exists():
                 with open(meta_file, "r", encoding="utf-8") as f:
                     meta = json.load(f)

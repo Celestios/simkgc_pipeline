@@ -1,0 +1,20 @@
+name: Kaggle API test
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List my Kaggle kernels
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          code=$(curl -s -o /tmp/out.json -w "%{http_code}" \
+            -H "Authorization: Bearer $KAGGLE_API_TOKEN" \
+            "https://www.kaggle.com/api/v1/kernels/list?group=profile&pageSize=5")
+          echo "HTTP $code"
+          if [ "$code" = "200" ]; then
+            python3 -c "import json; [print(k['ref']) for k in json.load(open('/tmp/out.json'))]"
+          else
+            cat /tmp/out.json; exit 1
+          fi

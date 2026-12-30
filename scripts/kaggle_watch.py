@@ -29,48 +29,24 @@ def get_kaggle_api():
         print(f"[ERROR] Failed to authenticate Kaggle API: {e}")
         return None
 
-def run_cmd(cmd: str) -> str:
-    res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+def run_cmd(cmd: list) -> str:
+    res = subprocess.run(cmd, shell=False, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"Command failed ({res.returncode}): {' '.join(cmd)}\n{res.stderr.strip()}")
     return (res.stdout or res.stderr).strip()
 
-def get_local_hf_token() -> str:
-    token_file = Path.home() / ".huggingface" / "token"
-    if token_file.exists():
-        t = token_file.read_text(encoding="utf-8").strip()
-        if t:
-            return t
-    cache_token = Path.home() / ".cache" / "huggingface" / "token"
-    if cache_token.exists():
-        t = cache_token.read_text(encoding="utf-8").strip()
-        if t:
-            return t
-    return os.environ.get("HF_TOKEN", "").strip()
-
 def push_kernel():
-    hf_token = get_local_hf_token()
-    kaggle_script = Path("simkgc_kaggle.py")
-    orig_code = kaggle_script.read_text(encoding="utf-8")
-
-    try:
-        if hf_token:
-            injected_code = orig_code.replace(
-                'HF_TOKEN = os.environ.get("HF_TOKEN")',
-                f'HF_TOKEN = os.environ.get("HF_TOKEN") or "{hf_token}"'
-            )
-            kaggle_script.write_text(injected_code, encoding="utf-8")
-            print(f"[*] Authenticated private payload with Hugging Face Token (Prefix: {hf_token[:8]}...)")
-
-        print(f"[*] Pushing new kernel version for '{KERNEL_ID}' to Kaggle cloud GPU...")
-        out = run_cmd("kaggle kernels push -p .")
-        print(out)
-        print("\n[OK] Cloud GPU (T4 x2) training started on Kaggle!")
-        print(f"Live web console: https://www.kaggle.com/code/{KERNEL_ID}")
-        print("Run: python scripts/kaggle_watch.py watch  (to stream live terminal logs)")
-    finally:
-        kaggle_script.write_text(orig_code, encoding="utf-8")
+    # Secrets come from Kaggle Secrets / environment inside the kernel.
+    # The token must never be written into pushed kernel source or logs.
+    print(f"[*] Pushing new kernel version for '{KERNEL_ID}' to Kaggle cloud GPU...")
+    out = run_cmd(["kaggle", "kernels", "push", "-p", "."])
+    print(out)
+    print("\n[OK] Cloud GPU training started on Kaggle!")
+    print(f"Live web console: https://www.kaggle.com/code/{KERNEL_ID}")
+    print("Run: python scripts/kaggle_watch.py watch  (to stream live terminal logs)")
 
 def check_status() -> str:
-    out = run_cmd(f"kaggle kernels status {KERNEL_ID}")
+    out = run_cmd(["kaggle", "kernels", "status", KERNEL_ID])
     print(f"Status: {out}")
     print(f"Web Console: https://www.kaggle.com/code/{KERNEL_ID}")
     return out

@@ -83,22 +83,22 @@ if not HF_TOKEN:
     print("!" * 80 + "\n", flush=True)
     sys.exit(1)
 
-print(f"[AUTH SUCCESS] Hugging Face Token verified! (Prefix: {HF_TOKEN[:8]}...)", flush=True)
+print("[AUTH SUCCESS] Hugging Face token present in environment.", flush=True)
 
 os.environ["PYTHONUNBUFFERED"] = "1"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
 
-def run_step(title: str, cmd: str, cwd: Optional[Path] = None):
+def run_step(title: str, cmd: list, cwd: Optional[Path] = None):
     print("\n" + "=" * 80, flush=True)
     print(f"  >>> {title}", flush=True)
     print("=" * 80, flush=True)
-    print(f"Executing: {cmd}\n", flush=True)
+    print(f"Executing: {' '.join(cmd)}\n", flush=True)  # argv never contains secrets
     
     start_time = time.time()
     result = subprocess.run(
         cmd,
-        shell=True,
+        shell=False,
         cwd=str(cwd) if cwd else None,
         text=True,
         bufsize=1
@@ -119,9 +119,9 @@ def main():
     
     # 1. Clone or Pull Repo
     if not base_dir.exists():
-        run_step("1. Clone Repository", "git clone https://github.com/Celestios/simkgc_pipeline.git /kaggle/working/simkgc_pipeline")
+        run_step("1. Clone Repository", ["git", "clone", "https://github.com/Celestios/simkgc_pipeline.git", "/kaggle/working/simkgc_pipeline"])
     else:
-        run_step("1. Update Repository", "git pull origin main", cwd=base_dir)
+        run_step("1. Update Repository", ["git", "pull", "origin", "main"], cwd=base_dir)
         
     os.chdir(base_dir)
     print(f"Working Directory: {os.getcwd()}", flush=True)
@@ -129,16 +129,14 @@ def main():
     # 2. Install Dependencies
     run_step(
         "2. Install Dependencies",
-        "pip install -q torch transformers accelerate datasets onnx onnxruntime onnxscript safetensors pyyaml requests tqdm huggingface_hub"
+        ["pip", "install", "-q", "torch", "transformers", "accelerate", "datasets", "onnx", "onnxruntime", "onnxscript", "safetensors", "pyyaml", "requests", "tqdm", "huggingface_hub"]
     )
 
     # 3. Clean & Prepare Knowledge Graph Data (1.6M Base from HF + Git Synthetic Phrases)
     raw_dir = base_dir / "data" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     
-    clean_cmd = f"python src/data/cleaner.py --inputs data/raw/conceptnet_clean.json data/synthetic/all_triplets_deduped.json --output data/raw/conceptnet_clean.json --min-weight 0.5 --from-hf {HF_REPO}"
-    if HF_TOKEN:
-        clean_cmd += f" --hf-token {HF_TOKEN}"
+    clean_cmd = ["python", "src/data/cleaner.py", "--inputs", "data/raw/conceptnet_clean.json", "data/synthetic/all_triplets_deduped.json", "--output", "data/raw/conceptnet_clean.json", "--min-weight", "0.5", "--from-hf", HF_REPO]  # HF_TOKEN via environment only
 
     run_step(
         "3. Merge 1.6M Base Dataset (HF) with Git Synthetic Phrases & Generate Inverses",
@@ -147,76 +145,68 @@ def main():
     )
 
     # 4. Extract BGE-M3 Teacher Target Embeddings
-    teacher_cmd = "python src/data/teacher_embedder.py --data data/raw/conceptnet_clean.json --out-npy cache/bge_m3_concept_targets.npy --out-dict cache/concepts_dict.json --batch-size 2048"
+    teacher_cmd = ["python", "src/data/teacher_embedder.py", "--data", "data/raw/conceptnet_clean.json", "--out-npy", "cache/bge_m3_concept_targets.npy", "--out-dict", "cache/concepts_dict.json", "--batch-size", "2048"]
     if PIPELINE_CONFIG["teacher_targets_mode"] == "download":
-        teacher_cmd += f" --from-hf {HF_REPO}"
+        teacher_cmd += ["--from-hf", HF_REPO]
     else:
-        teacher_cmd += f" --force-recompute --push-to-hf --hf-repo {HF_REPO}"
+        teacher_cmd += ["--force-recompute", "--push-to-hf", "--hf-repo", HF_REPO]
         
     run_step("4. BGE-M3 Teacher Target Encodings", teacher_cmd, cwd=base_dir)
 
     # 5. Stage 1A: TextEmbedder Training (Layers 1-8)
     if PIPELINE_CONFIG["run_stage_1a"]:
-        cmd_1a = f"python src/train_embedder.py --epochs {PIPELINE_CONFIG['stage_1a_epochs']} --batch-size {PIPELINE_CONFIG['stage_1a_batch_size']}"
+        cmd_1a = ["python", "src/train_embedder.py", "--epochs", str(PIPELINE_CONFIG['stage_1a_epochs']), "--batch-size", str(PIPELINE_CONFIG['stage_1a_batch_size'])]
         if not PIPELINE_CONFIG["stage_1a_resume"]:
-            cmd_1a += " --no-resume"
+            cmd_1a += ["--no-resume"]
         if PIPELINE_CONFIG["stage_1a_from_hf"]:
-            cmd_1a += f" --from-hf {HF_REPO}"
+            cmd_1a += ["--from-hf", HF_REPO]
         if PIPELINE_CONFIG["stage_1a_push_to_hf"]:
-            cmd_1a += f" --push-to-hf --hf-repo {HF_REPO}"
-            if HF_TOKEN:
-                cmd_1a += f" --hf-token {HF_TOKEN}"
+            cmd_1a += ["--push-to-hf", "--hf-repo", HF_REPO]
         run_step("5. STAGE 1A: Train TextEmbedder (Layers 1-8)", cmd_1a, cwd=base_dir)
 
     # 6. Stage 1B: RelationalCore Training (Layers 9-12)
     if PIPELINE_CONFIG["run_stage_1b"]:
-        cmd_1b = f"python src/train_core.py --epochs {PIPELINE_CONFIG['stage_1b_epochs']} --batch-size {PIPELINE_CONFIG['stage_1b_batch_size']}"
+        cmd_1b = ["python", "src/train_core.py", "--epochs", str(PIPELINE_CONFIG['stage_1b_epochs']), "--batch-size", str(PIPELINE_CONFIG['stage_1b_batch_size'])]
         if not PIPELINE_CONFIG["stage_1b_resume"]:
-            cmd_1b += " --no-resume"
+            cmd_1b += ["--no-resume"]
         if PIPELINE_CONFIG["stage_1b_from_hf"]:
-            cmd_1b += f" --from-hf {HF_REPO}"
+            cmd_1b += ["--from-hf", HF_REPO]
         if PIPELINE_CONFIG["stage_1b_push_to_hf"]:
-            cmd_1b += f" --push-to-hf --hf-repo {HF_REPO}"
-            if HF_TOKEN:
-                cmd_1b += f" --hf-token {HF_TOKEN}"
+            cmd_1b += ["--push-to-hf", "--hf-repo", HF_REPO]
         run_step("6. STAGE 1B: Train RelationalCore (Layers 9-12)", cmd_1b, cwd=base_dir)
 
     # 7. Stage 2: Joint Assembled Model Calibration & Automated Export
     if PIPELINE_CONFIG["run_stage_2"]:
-        cmd_2 = f"python src/train_joint.py --epochs {PIPELINE_CONFIG['stage_2_epochs']} --batch-size {PIPELINE_CONFIG['stage_2_batch_size']}"
+        cmd_2 = ["python", "src/train_joint.py", "--epochs", str(PIPELINE_CONFIG['stage_2_epochs']), "--batch-size", str(PIPELINE_CONFIG['stage_2_batch_size'])]
         if not PIPELINE_CONFIG["stage_2_resume"]:
-            cmd_2 += " --no-resume"
+            cmd_2 += ["--no-resume"]
         if not PIPELINE_CONFIG["stage_2_auto_export"]:
-            cmd_2 += " --no-export"
+            cmd_2 += ["--no-export"]
         if PIPELINE_CONFIG["stage_2_from_hf"]:
-            cmd_2 += f" --from-hf {HF_REPO}"
+            cmd_2 += ["--from-hf", HF_REPO]
         if PIPELINE_CONFIG["stage_2_push_to_hf"]:
-            cmd_2 += f" --push-to-hf --hf-repo {HF_REPO}"
-            if HF_TOKEN:
-                cmd_2 += f" --hf-token {HF_TOKEN}"
+            cmd_2 += ["--push-to-hf", "--hf-repo", HF_REPO]
         run_step("7. STAGE 2: Joint Calibration & Export", cmd_2, cwd=base_dir)
 
     # 8. Standalone Production Export (INT8 ONNX + 50K Concept Matrix + Relations)
     if PIPELINE_CONFIG.get("run_export"):
-        cmd_export = (
-            f"python src/export.py "
-            f"--checkpoint checkpoints/simkgc_fa_en "
-            f"--data data/raw/conceptnet_clean.json "
-            f"--output exports "
-            f"--max-concepts {PIPELINE_CONFIG.get('export_max_concepts', 50000)} "
-            f"--from-hf {HF_REPO}"
-        )
+        cmd_export = [
+            "python", "src/export.py",
+            "--checkpoint", "checkpoints/simkgc_fa_en",
+            "--data", "data/raw/conceptnet_clean.json",
+            "--output", "exports",
+            "--max-concepts", str(PIPELINE_CONFIG.get('export_max_concepts', 50000)),
+            "--from-hf", HF_REPO,
+        ]
         if (base_dir / "cache" / "bge_m3_concept_targets.npy").exists():
-            cmd_export += " --teacher-cache cache/bge_m3_concept_targets.npy --teacher-dict cache/concepts_dict.json"
+            cmd_export += ["--teacher-cache", "cache/bge_m3_concept_targets.npy", "--teacher-dict", "cache/concepts_dict.json"]
         if PIPELINE_CONFIG.get("export_push_to_hf"):
-            cmd_export += f" --push-to-hf --hf-repo {HF_REPO}"
-            if HF_TOKEN:
-                cmd_export += f" --hf-token {HF_TOKEN}"
+            cmd_export += ["--push-to-hf", "--hf-repo", HF_REPO]
         run_step("8. PRODUCTION EXPORT: INT8 ONNX & Binary Database", cmd_export, cwd=base_dir)
 
     # 9. Live Smoke Test Across All Capabilities
     if PIPELINE_CONFIG["run_smoke_test"]:
-        run_step("9. Verification Smoke Tests", "python src/demo_inference.py --benchmark", cwd=base_dir)
+        run_step("9. Verification Smoke Tests", ["python", "src/demo_inference.py", "--benchmark"], cwd=base_dir)
 
     print("\n================================================================================", flush=True)
     print(f"   [DONE] ALL ARTIFACTS DIRECTLY UPLOADED TO: https://huggingface.co/{HF_REPO}   ", flush=True)

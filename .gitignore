@@ -23,3 +23,16 @@ __pycache__/
 # OS artifacts
 .DS_Store
 Thumbs.db
+
+# Secrets — never commit
+.env
+.env.*
+*token*
+*.key
+*.pem
+credentials*.json
+kaggle.json
+
+# Versioned eval fixtures are explicitly tracked
+!eval/fixtures/
+!eval/fixtures/*.jsonl

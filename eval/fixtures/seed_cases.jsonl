@@ -1,0 +1,24 @@
+{"task": "relation_suggestion", "head": "wheel", "tail": "car", "expected": "PartOf", "lang": "en", "note": "direction probe; reverse must not also rank PartOf first"}
+{"task": "relation_suggestion", "head": "car", "tail": "wheel", "expected": "HasPart", "lang": "en"}
+{"task": "relation_suggestion", "head": "چرخ", "tail": "ماشین", "expected": "PartOf", "lang": "fa"}
+{"task": "relation_suggestion", "head": "virus", "tail": "illness", "expected": "Causes", "lang": "en"}
+{"task": "relation_suggestion", "head": "ویروس", "tail": "بیماری", "expected": "Causes", "lang": "fa"}
+{"task": "relation_suggestion", "head": "castle", "tail": "building", "expected": "IsA", "lang": "en"}
+{"task": "relation_suggestion", "head": "قلعه", "tail": "ساختمان", "expected": "IsA", "lang": "fa"}
+{"task": "relation_suggestion", "head": "Flutter", "tail": "Dart", "expected": "DependsOn", "lang": "en", "note": "from use_cases.md example"}
+{"task": "relation_suggestion", "head": "mitochondrion", "tail": "cell", "expected": "PartOf", "lang": "en", "note": "exam-domain concept"}
+{"task": "relation_suggestion", "head": "میتوکندری", "tail": "سلول", "expected": "PartOf", "lang": "fa"}
+{"task": "relation_suggestion", "head": "insulin", "tail": "blood sugar", "expected": "Causes", "lang": "en", "note": "hard: decreases, not generic causes; watch top-3"}
+{"task": "relation_suggestion", "head": "photosynthesis", "tail": "oxygen", "expected": "Causes", "lang": "en"}
+{"task": "nearest_neighbour", "head": "دانشگاه", "expected_neighbour": "university", "lang": "cross", "note": "no TranslationOf label in 59-relation ontology; cross-lingual NN check"}
+{"task": "relation_suggestion", "head": "hot", "tail": "cold", "expected": "Antonym", "lang": "en"}
+{"task": "relation_suggestion", "head": "گربه", "tail": "حیوان", "expected": "IsA", "lang": "fa"}
+{"task": "relation_suggestion", "head": "cat", "tail": "animal", "expected": "IsA", "lang": "en"}
+{"task": "relation_suggestion", "head": "book", "tail": "page", "expected": "HasPart", "lang": "en", "note": "spec's own PartOf example pair, reversed"}
+{"task": "relation_suggestion", "head": "inflation", "tail": "rate hike", "expected": "Causes", "lang": "en", "note": "spec's contextual Causes example"}
+{"task": "relation_suggestion", "head": "algebra", "tail": "calculus", "expected": "HasPrerequisite", "lang": "en", "note": "direction: calculus requires algebra, so this direction may be wrong on purpose; check ontology semantics"}
+{"task": "relation_suggestion", "head": "banana", "tail": "quantum mechanics", "expected": "NONE", "lang": "en", "note": "unrelated pair; model must abstain / low confidence"}
+{"task": "relation_suggestion", "head": "موز", "tail": "مکانیک کوانتومی", "expected": "NONE", "lang": "fa", "note": "unrelated pair fa"}
+{"task": "lint", "head": "Car", "relation": "PartOf", "tail": "Wheel", "expected": "INVERTED_DIRECTION", "lang": "en", "note": "from use_cases.md"}
+{"task": "lint", "head": "Wheel", "relation": "PartOf", "tail": "Car", "expected": "VALID", "lang": "en"}
+{"task": "autocomplete", "head": "Flutter", "relation": "DependsOn", "expected_any": ["Dart", "Engine", "Skia"], "lang": "en", "note": "from use_cases.md"}

@@ -367,11 +367,11 @@ def load_model_for_export(
         download_from_hf("simkgc_model.pt", checkpoint_dir, repo_id=from_hf, token=hf_token)
 
     if not model_path.exists():
-        # Fallback to base model
-        print(f"[WARNING] No checkpoint found at {model_path}. Initializing base model.")
-        return SimKGCBiEncoder(backbone_name=backbone_name)
+        raise FileNotFoundError(
+            f"No checkpoint at {model_path}; refusing to export an untrained base model."
+        )
 
-    state_dict = torch.load(model_path, map_location="cpu")
+    state_dict = torch.load(model_path, map_location="cpu", weights_only=True)
     keys = list(state_dict.keys())
     if any(k.startswith("text_embedder.") or k.startswith("relational_core.") for k in keys):
         print("[Model Loader] Detected Modular AssembledBiEncoder checkpoint structure.")
@@ -503,9 +503,13 @@ def run_production_export(
     if push_to_hf and hf_repo:
         print(f"\n[HF Upload] Uploading production export files to https://huggingface.co/{hf_repo}...")
         resolved_token = get_resolved_hf_token(hf_token)
+        failures = []
         for exp_file in sorted(output_dir.glob("*")):
             if exp_file.is_file():
-                upload_file_to_hf(exp_file, path_in_repo=exp_file.name, repo_id=hf_repo, token=resolved_token)
+                if not upload_file_to_hf(exp_file, path_in_repo=exp_file.name, repo_id=hf_repo, token=resolved_token):
+                    failures.append(exp_file.name)
+        if failures:
+            raise RuntimeError(f"HF upload failed for: {', '.join(failures)}")
 
     print("\n[SUCCESS] Production export sequence completed successfully!")
 
@@ -523,7 +527,6 @@ if __name__ == "__main__":
     parser.add_argument("--from-hf", default=None, help="Hugging Face repo ID to pull simkgc_model.pt from")
     parser.add_argument("--push-to-hf", action="store_true", help="Upload export bundle to Hugging Face")
     parser.add_argument("--hf-repo", default=None, help="Target Hugging Face repo ID")
-    parser.add_argument("--hf-token", default=None, help="Hugging Face API write token")
     args = parser.parse_args()
     
     t_cache = Path(args.teacher_cache) if args.teacher_cache else None
@@ -541,5 +544,5 @@ if __name__ == "__main__":
         from_hf=args.from_hf,
         push_to_hf=args.push_to_hf,
         hf_repo=args.hf_repo,
-        hf_token=args.hf_token
+        hf_token=None  # resolved from HF_TOKEN env / Kaggle Secrets
     )

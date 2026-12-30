@@ -2,7 +2,7 @@
 """
 Robust Checkpoint Management & Hugging Face Hub Synchronization.
 Features:
-  1. Automatic token resolution from arguments, environment, Kaggle Secrets, and ~/.cache/huggingface/token.
+  1. Token resolution from environment, Kaggle Secrets, and ~/.cache/huggingface/token (never CLI args).
   2. Automatic Exponential Backoff Retry (5 attempts) for all downloads & uploads.
   3. Non-blocking Background Upload Threading to prevent network lag from interrupting training.
 """

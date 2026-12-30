@@ -122,7 +122,7 @@ def train_joint(config_path: str = "config/training_config.yaml",
 
     if embedder_path.exists():
         print(f"Loading Stage 1A TextEmbedder checkpoint: {embedder_path}")
-        embedder.load_state_dict(torch.load(embedder_path, map_location="cpu"))
+        embedder.load_state_dict(torch.load(embedder_path, map_location="cpu", weights_only=True))
     else:
         print(f"[INFO] No Stage 1A checkpoint found at {embedder_path}, initializing from backbone base.")
 
@@ -133,7 +133,7 @@ def train_joint(config_path: str = "config/training_config.yaml",
 
     if core_path.exists():
         print(f"Loading Stage 1B RelationalCore checkpoint: {core_path}")
-        core.load_state_dict(torch.load(core_path, map_location="cpu"))
+        core.load_state_dict(torch.load(core_path, map_location="cpu", weights_only=True))
     else:
         print(f"[INFO] No Stage 1B checkpoint found at {core_path}, initializing from backbone base.")
 
@@ -148,14 +148,14 @@ def train_joint(config_path: str = "config/training_config.yaml",
         latest_ckpt, last_epoch = find_latest_local_checkpoint(output_dir, prefix="assembled_epoch_")
         if latest_ckpt and latest_ckpt.exists():
             print(f"[RESUME: Local] Found Stage 2 checkpoint: {latest_ckpt} (Epoch {last_epoch})")
-            model.load_state_dict(torch.load(latest_ckpt, map_location="cpu"))
+            model.load_state_dict(torch.load(latest_ckpt, map_location="cpu", weights_only=True))
             start_epoch = last_epoch
         elif from_hf and not assembled_from_stages:
             # Only pull full model from HF if we didn't just assemble from 1A & 1B
             hf_full = download_from_hf("simkgc_model.pt", output_dir, repo_id=from_hf, token=hf_token)
             if hf_full and hf_full.exists():
                 print(f"[RESUME: Hugging Face] Loaded full model from {from_hf}: {hf_full}")
-                model.load_state_dict(torch.load(hf_full, map_location="cpu"))
+                model.load_state_dict(torch.load(hf_full, map_location="cpu", weights_only=True))
                 start_epoch = 0
 
     model.to(device)
@@ -328,7 +328,6 @@ if __name__ == "__main__":
     parser.add_argument("--from-hf", default=None, help="Hugging Face repo ID to resume from")
     parser.add_argument("--push-to-hf", action="store_true", help="Push trained model to Hugging Face Hub")
     parser.add_argument("--hf-repo", default=None, help="Hugging Face repo ID to push to")
-    parser.add_argument("--hf-token", default=None, help="Hugging Face API token")
     args = parser.parse_args()
 
     train_joint(
@@ -342,5 +341,5 @@ if __name__ == "__main__":
         from_hf=args.from_hf,
         push_to_hf=args.push_to_hf,
         hf_repo=args.hf_repo,
-        hf_token=args.hf_token
+        hf_token=None  # resolved from HF_TOKEN env / Kaggle Secrets
     )

@@ -6,6 +6,63 @@ on:
         description: "Force dataset version upload even if it exists"
         type: boolean
         default: false
+      variant:
+        type: string
+        default: "run5-recipe"
+      lr_encoder:
+        type: string
+        default: "2e-6"
+      lr_proj:
+        type: string
+        default: "2e-5"
+      lr_new:
+        type: string
+        default: "2e-4"
+      w_align:
+        type: string
+        default: "5.0"
+      w_rel:
+        type: string
+        default: "0.25"
+      w_phrase:
+        type: string
+        default: "0.5"
+      tau:
+        type: string
+        default: "0.10"
+      rel_ramp_steps:
+        type: string
+        default: "500"
+      freeze_enc_steps:
+        type: string
+        default: "500"
+      epochs:
+        type: string
+        default: "3"
+      freeze_encoder:
+        type: boolean
+        default: false
+      freeze_proj:
+        type: boolean
+        default: false
+      train_query:
+        type: boolean
+        default: true
+      composite_align_w:
+        type: string
+        default: "1.0"
+      composite_tail_w:
+        type: string
+        default: "1.0"
+      align_floor_drop:
+        type: string
+        default: "0.01"
+      kill_after_epoch:
+        type: string
+        default: "0"
+      max_wallclock_s:
+        type: string
+        default: "3600"
 jobs:
   run-kernel:
     runs-on: ubuntu-latest
@@ -15,6 +72,7 @@ jobs:
       KERNEL_SLUG: shahinid/centrode-repr-v26
       DATASET_SLUG: shahinid/centrode-repr-v26-data
       FORCE_DATASET_UPLOAD: ${{ inputs.force_dataset_upload }}
+      VARIANT: ${{ inputs.variant }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Kaggle CLI
@@ -51,6 +109,33 @@ jobs:
             sleep 15
           done
           echo "dataset not ready after 10 minutes"; exit 1
+      - name: Inject config overrides into notebook
+        env:
+          KNOBS_JSON: ${{ toJSON(inputs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          raw = json.loads(os.environ["KNOBS_JSON"])
+          ov = {"variant": str(raw["variant"])}
+          for k in ["lr_encoder", "lr_proj", "lr_new", "w_align", "w_rel", "w_phrase", "tau", "composite_align_w", "composite_tail_w", "align_floor_drop"]:
+              ov[k] = float(raw[k])
+          for k in ["rel_ramp_steps", "freeze_enc_steps", "epochs", "kill_after_epoch", "max_wallclock_s"]:
+              ov[k] = int(raw[k])
+          for k in ["freeze_encoder", "freeze_proj", "train_query"]:
+              v = raw[k]
+              ov[k] = v if isinstance(v, bool) else str(v).strip().lower() == "true"
+          assert re.fullmatch(r"[A-Za-z0-9._-]+", ov["variant"]), f"invalid variant: {ov['variant']!r}"
+          assert ov["max_wallclock_s"] <= 3600, f"max_wallclock_s must be <= 3600, got {ov['max_wallclock_s']}"
+          path = "kaggle/centrode-repr-v26/centrode-repr-v26.ipynb"
+          with open(path) as f:
+              text = f.read()
+          marker = "CONFIG_OVERRIDES = {}  # __CONFIG_OVERRIDES__"
+          assert marker in text, f"marker not found in {path}"
+          text = text.replace(marker, "CONFIG_OVERRIDES = " + repr(ov), 1)
+          with open(path, "w") as f:
+              f.write(text)
+          print(ov)
+          PY
       - name: Push kernel (starts GPU run, 1.0h cap in notebook)
         run: |
           for i in $(seq 1 10); do
@@ -113,7 +198,7 @@ jobs:
                   out[prefix.rstrip(".")] = obj
               return out
           config = manifest.get("config", {}) if isinstance(manifest, dict) else {}
-          run = wandb.init(project="centrode-semantic", name=f"kaggle-repr-{os.environ.get('GITHUB_RUN_NUMBER', 'local')}", config=config if isinstance(config, dict) else {"config": str(config)}, tags=["kaggle", "repr", "post-hoc"])
+          run = wandb.init(project="centrode-semantic", name=f"kaggle-repr-{os.environ.get('GITHUB_RUN_NUMBER', 'local')}-{os.environ.get('VARIANT', 'run5-recipe')}", config=config if isinstance(config, dict) else {"config": str(config)}, tags=["kaggle", "repr", "post-hoc"])
           history = manifest.get("history") if isinstance(manifest, dict) else None
           if isinstance(history, list):
               for i, row in enumerate(history):

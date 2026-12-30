@@ -1,0 +1,12 @@
+{
+  "id": "shahinid/centrode-repr-v26",
+  "title": "Centrode representation v2.6",
+  "code_file": "centrode-repr-v26.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["shahinid/centrode-repr-v26-data"]
+}

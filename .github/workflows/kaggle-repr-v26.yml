@@ -78,7 +78,7 @@ jobs:
           kaggle kernels output "$KERNEL_SLUG" -p kernel-output || true
           ls -la kernel-output
           for f in kernel-output/*.log kernel-output/**/error.txt kernel-output/error.txt; do
-            [ -f "$f" ] && echo "===== $f =====" && cat "$f"
+            [ -f "$f" ] && echo "===== $f =====" && cat "$f" || true
           done
       - name: Upload output artifact
         if: always()

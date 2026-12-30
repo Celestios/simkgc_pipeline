@@ -21,7 +21,7 @@ jobs:
       - name: Create or version dataset
         run: |
           if kaggle datasets status "$DATASET_SLUG" >/dev/null 2>&1; then
-            kaggle datasets version -p kaggle/centrode-repr-v26/data -m "v2.6 inputs" --dir-mode zip
+            echo "dataset exists; inputs unchanged, skipping version upload (avoids processing race)"
           else
             kaggle datasets create -p kaggle/centrode-repr-v26/data --dir-mode zip
           fi
@@ -39,7 +39,10 @@ jobs:
       - name: Push kernel (starts GPU run, 1.0h cap in notebook)
         run: |
           for i in $(seq 1 10); do
-            if kaggle kernels push -p kaggle/centrode-repr-v26; then exit 0; fi
+            OUT=$(kaggle kernels push -p kaggle/centrode-repr-v26 2>&1) && RC=0 || RC=$?
+            echo "$OUT"
+            if [ $RC -eq 0 ] && ! echo "$OUT" | grep -q "not valid dataset sources"; then exit 0; fi
+            echo "push rejected or dataset source not attached"
             echo "push attempt $i failed (dataset may still be attaching); retrying in 30s"
             sleep 30
           done
@@ -62,6 +65,9 @@ jobs:
           mkdir -p kernel-output
           kaggle kernels output "$KERNEL_SLUG" -p kernel-output || true
           ls -la kernel-output
+          for f in kernel-output/*.log kernel-output/**/error.txt kernel-output/error.txt; do
+            [ -f "$f" ] && echo "===== $f =====" && cat "$f"
+          done
       - name: Upload output artifact
         if: always()
         uses: actions/upload-artifact@v4

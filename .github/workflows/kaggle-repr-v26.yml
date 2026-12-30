@@ -80,6 +80,58 @@ jobs:
           for f in kernel-output/*.log kernel-output/**/error.txt kernel-output/error.txt; do
             [ -f "$f" ] && echo "===== $f =====" && cat "$f" || true
           done
+      - name: Log run to W&B (post-hoc, optional)
+        if: always()
+        continue-on-error: true
+        env:
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+        run: |
+          if [ -z "$WANDB_API_KEY" ]; then
+            echo "WANDB_API_KEY secret not set; skipping W&B logging"
+            exit 0
+          fi
+          pip install -q wandb
+          python3 - <<'PY'
+          import glob, json, os
+          import wandb
+          manifests = sorted(glob.glob("kernel-output/**/manifest.json", recursive=True))
+          manifest = {}
+          if manifests:
+              with open(manifests[0]) as f:
+                  manifest = json.load(f)
+          logs = sorted(glob.glob("kernel-output/*.log"))
+          log_text = ""
+          if logs:
+              with open(logs[0], errors="replace") as f:
+                  log_text = f.read()
+          def flatten(obj, prefix=""):
+              out = {}
+              if isinstance(obj, dict):
+                  for k, v in obj.items():
+                      out.update(flatten(v, f"{prefix}{k}."))
+              elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
+                  out[prefix.rstrip(".")] = obj
+              return out
+          config = manifest.get("config", {}) if isinstance(manifest, dict) else {}
+          run = wandb.init(project="centrode-semantic", name=f"kaggle-repr-{os.environ.get('GITHUB_RUN_NUMBER', 'local')}", config=config if isinstance(config, dict) else {"config": str(config)}, tags=["kaggle", "repr", "post-hoc"])
+          history = manifest.get("history") if isinstance(manifest, dict) else None
+          if isinstance(history, list):
+              for i, row in enumerate(history):
+                  if isinstance(row, dict):
+                      wandb.log(flatten(row), step=i)
+          metrics = {k: v for k, v in flatten(manifest).items() if not k.startswith("config.") and not k.startswith("history.")}
+          metrics["manifest_found"] = 1 if manifests else 0
+          metrics["kernel_log_chars"] = len(log_text)
+          wandb.log(metrics)
+          if isinstance(manifest, dict) and manifest.get("status"):
+              run.summary["status"] = str(manifest["status"])
+          if log_text:
+              with open("kernel.log", "w") as f:
+                  f.write(log_text)
+              run.save("kernel.log")
+          run.finish()
+          print("W&B post-hoc logging done")
+          PY
       - name: Upload output artifact
         if: always()
         uses: actions/upload-artifact@v4

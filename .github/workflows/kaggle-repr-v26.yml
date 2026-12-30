@@ -7,6 +7,8 @@ jobs:
     timeout-minutes: 90
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KERNEL_SLUG: shahinid/centrode-repr-v26
+      DATASET_SLUG: shahinid/centrode-repr-v26-data
     steps:
       - uses: actions/checkout@v4
       - name: Install Kaggle CLI
@@ -18,28 +20,47 @@ jobs:
           ls -la
       - name: Create or version dataset
         run: |
-          if kaggle datasets status shahinid/centrode-repr-v26-data >/dev/null 2>&1; then
+          if kaggle datasets status "$DATASET_SLUG" >/dev/null 2>&1; then
             kaggle datasets version -p kaggle/centrode-repr-v26/data -m "v2.6 inputs" --dir-mode zip
           else
             kaggle datasets create -p kaggle/centrode-repr-v26/data --dir-mode zip
           fi
+      - name: Wait for dataset ready
+        run: |
+          for i in $(seq 1 40); do
+            S=$(kaggle datasets status "$DATASET_SLUG" 2>&1 || true)
+            echo "dataset status: $S"
+            case "$S" in
+              *ready*|*Ready*|*complete*) echo "dataset ready"; exit 0;;
+            esac
+            sleep 15
+          done
+          echo "dataset not ready after 10 minutes"; exit 1
       - name: Push kernel (starts GPU run, 1.0h cap in notebook)
-        run: kaggle kernels push -p kaggle/centrode-repr-v26
+        run: |
+          for i in $(seq 1 10); do
+            if kaggle kernels push -p kaggle/centrode-repr-v26; then exit 0; fi
+            echo "push attempt $i failed (dataset may still be attaching); retrying in 30s"
+            sleep 30
+          done
+          echo "kernel push failed after 10 attempts"; exit 1
       - name: Poll kernel status
         run: |
           for i in $(seq 1 140); do
-            S=$(kaggle kernels status shahinid/centrode-repr-v26 || true)
+            S=$(kaggle kernels status "$KERNEL_SLUG" 2>&1 || true)
             echo "$S"
             case "$S" in
-              *complete*|*error*|*cancel*) break;;
+              *complete*) exit 0;;
+              *error*|*cancel*) exit 1;;
             esac
             sleep 30
           done
+          echo "kernel did not finish within poll window"; exit 1
       - name: Download kernel output
         if: always()
         run: |
           mkdir -p kernel-output
-          kaggle kernels output shahinid/centrode-repr-v26 -p kernel-output || true
+          kaggle kernels output "$KERNEL_SLUG" -p kernel-output || true
           ls -la kernel-output
       - name: Upload output artifact
         if: always()

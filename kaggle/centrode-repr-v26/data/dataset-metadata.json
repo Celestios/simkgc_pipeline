@@ -1,5 +1,9 @@
 {
-  "title": "Centrode representation v2.6 data",
+  "title": "centrode-repr-v26-data",
   "id": "shahinid/centrode-repr-v26-data",
-  "licenses": [{"name": "CC0-1.0"}]
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ]
 }

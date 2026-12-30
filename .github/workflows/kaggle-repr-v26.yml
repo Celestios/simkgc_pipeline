@@ -1,38 +1,53 @@
 name: Kaggle representation v2.6
 on:
   workflow_dispatch:
+    inputs:
+      force_dataset_upload:
+        description: "Force dataset version upload even if it exists"
+        type: boolean
+        default: false
 jobs:
   run-kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 200
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KERNEL_SLUG: shahinid/centrode-repr-v26
       DATASET_SLUG: shahinid/centrode-repr-v26-data
+      FORCE_DATASET_UPLOAD: ${{ inputs.force_dataset_upload }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Kaggle CLI
         run: pip install -q "kaggle>=1.8"
-      - name: Decode data inputs
+      - name: Decode data inputs + hash manifest
         run: |
           cd kaggle/centrode-repr-v26/data
           for f in *.gz.b64; do base64 -d "$f" | gunzip > "${f%.gz.b64}"; rm "$f"; done
+          sha256sum split_cache_v1.json generated_fa_cross.jsonl fa_core_eval.jsonl seed_cases.jsonl > INPUT_SHA256SUMS.txt
+          cat INPUT_SHA256SUMS.txt
+          echo "INPUT_HASH=$(sha256sum INPUT_SHA256SUMS.txt | cut -d' ' -f1)" >> "$GITHUB_ENV"
           ls -la
-      - name: Create or version dataset
+      - name: Create or version dataset (hash-gated)
         run: |
           if kaggle datasets status "$DATASET_SLUG" >/dev/null 2>&1; then
-            echo "dataset exists; inputs unchanged, skipping version upload (avoids processing race)"
+            if [ "$FORCE_DATASET_UPLOAD" = "true" ]; then
+              echo "force_dataset_upload=true: uploading new version (input hash $INPUT_HASH)"
+              kaggle datasets version -p kaggle/centrode-repr-v26/data -m "inputs $INPUT_HASH" --dir-mode zip
+            else
+              echo "dataset exists; skipping upload (hash $INPUT_HASH; use force_dataset_upload input to replace)"
+            fi
           else
             kaggle datasets create -p kaggle/centrode-repr-v26/data --dir-mode zip
           fi
-      - name: Wait for dataset ready
+      - name: Wait for dataset ready (fail fast on error)
         run: |
           for i in $(seq 1 40); do
             S=$(kaggle datasets status "$DATASET_SLUG" 2>&1 || true)
             echo "dataset status: $S"
-            case "$S" in
-              *ready*|*Ready*|*complete*) echo "dataset ready"; exit 0;;
-            esac
+            if echo "$S" | grep -qiE 'error|failed|not found|permission'; then
+              echo "dataset in error state, failing fast"; exit 1
+            fi
+            if echo "$S" | grep -qiE 'ready|complete'; then echo "dataset ready"; exit 0; fi
             sleep 15
           done
           echo "dataset not ready after 10 minutes"; exit 1
@@ -41,24 +56,21 @@ jobs:
           for i in $(seq 1 10); do
             OUT=$(kaggle kernels push -p kaggle/centrode-repr-v26 2>&1) && RC=0 || RC=$?
             echo "$OUT"
-            if [ $RC -eq 0 ] && ! echo "$OUT" | grep -q "not valid dataset sources"; then exit 0; fi
-            echo "push rejected or dataset source not attached"
-            echo "push attempt $i failed (dataset may still be attaching); retrying in 30s"
+            if [ $RC -eq 0 ] && ! echo "$OUT" | grep -qi "not valid dataset sources"; then exit 0; fi
+            echo "push rejected or dataset source not attached; retrying in 30s"
             sleep 30
           done
           echo "kernel push failed after 10 attempts"; exit 1
       - name: Poll kernel status
         run: |
-          for i in $(seq 1 140); do
+          for i in $(seq 1 320); do
             S=$(kaggle kernels status "$KERNEL_SLUG" 2>&1 || true)
             echo "$S"
-            case "$S" in
-              *complete*) exit 0;;
-              *error*|*cancel*) exit 1;;
-            esac
+            if echo "$S" | grep -qi 'complete'; then exit 0; fi
+            if echo "$S" | grep -qiE 'error|cancel'; then exit 1; fi
             sleep 30
           done
-          echo "kernel did not finish within poll window"; exit 1
+          echo "kernel did not finish within poll window (160 min)"; exit 1
       - name: Download kernel output
         if: always()
         run: |

@@ -44,15 +44,19 @@ jobs:
           cat INPUT_SHA256SUMS.txt
           echo "INPUT_HASH=$(sha256sum INPUT_SHA256SUMS.txt | cut -d' ' -f1)" >> "$GITHUB_ENV"
           ls -la
-      - name: Create or version dataset (hash-gated)
+      - name: Create or version dataset (hash-gated, file-verified)
         run: |
-          if kaggle datasets status "$DATASET_SLUG" >/dev/null 2>&1; then
-            if [ "$FORCE_DATASET_UPLOAD" = "true" ]; then
-              echo "force_dataset_upload=true: uploading new version (input hash $INPUT_HASH)"
-              kaggle datasets version -p kaggle/horizon-recovery/data -m "inputs $INPUT_HASH" --dir-mode zip
-            else
-              echo "dataset exists; skipping upload (hash $INPUT_HASH; use force_dataset_upload input to replace)"
-            fi
+          # Run 52931393508: dataset existed + status ready, yet kernel saw no
+          # inputs (first create in run 52930108221 left an empty/bad dataset,
+          # hash-gate then skipped upload forever). Verify file list, not just
+          # existence; missing expected files => upload a fresh version.
+          FILES=$(kaggle datasets files "$DATASET_SLUG" 2>&1 || true)
+          echo "dataset files: $FILES"
+          if echo "$FILES" | grep -q "train_texts.jsonl.gz" && [ "$FORCE_DATASET_UPLOAD" != "true" ]; then
+            echo "dataset files verified; skipping upload (hash $INPUT_HASH)"
+          elif kaggle datasets status "$DATASET_SLUG" >/dev/null 2>&1; then
+            echo "uploading new dataset version (inputs missing or forced; hash $INPUT_HASH)"
+            kaggle datasets version -p kaggle/horizon-recovery/data -m "inputs $INPUT_HASH" --dir-mode zip
           else
             kaggle datasets create -p kaggle/horizon-recovery/data --dir-mode zip
           fi
@@ -70,7 +74,12 @@ jobs:
             if echo "$S" | grep -qiE 'error|failed'; then
               echo "dataset in error state, failing fast"; exit 1
             fi
-            if echo "$S" | grep -qiE 'ready|complete'; then echo "dataset ready"; exit 0; fi
+            if echo "$S" | grep -qiE 'ready|complete'; then
+              F=$(kaggle datasets files "$DATASET_SLUG" 2>&1 || true)
+              echo "dataset files: $F"
+              if echo "$F" | grep -q "train_texts.jsonl.gz"; then echo "dataset ready + files verified"; exit 0; fi
+              echo "dataset ready but inputs missing; waiting for version processing"
+            fi
             sleep 15
           done
           echo "dataset not ready after 10 minutes"; exit 1

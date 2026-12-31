@@ -35,54 +35,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Kaggle CLI
         run: pip install -q "kaggle>=1.8"
-      - name: Decode data inputs + hash manifest
+      # Dataset bypass (run 52934824417): private Kaggle dataset never became
+      # reliably visible (403 -> ready-but-empty -> files never listed, 10m
+      # wait timeout, kernel never pushed, no GPU spent). Inputs are in this
+      # public repo; notebook fetches .b64 inputs from pinned commit bef79cf
+      # via raw.githubusercontent.com and sha256-verifies decoded files.
+      # No dataset create/version/wait steps. force_dataset_upload is kept
+      # as a no-op input for dispatch compatibility.
+      - name: Verify pinned input URLs reachable
         run: |
-          cd kaggle/horizon-recovery/data
-          cat cache.part-* > concepts_256d_int8.bin.gz.b64; rm cache.part-*
-          for f in *.b64; do base64 -d "$f" > "${f%.b64}"; rm "$f"; done
-          sha256sum train_texts.jsonl.gz eval.json.gz heads_int8.npz concepts_256d_int8.bin.gz tokenizer_pruned.json.gz keep_ids.npy.gz dataset-metadata.json > INPUT_SHA256SUMS.txt
-          cat INPUT_SHA256SUMS.txt
-          echo "INPUT_HASH=$(sha256sum INPUT_SHA256SUMS.txt | cut -d' ' -f1)" >> "$GITHUB_ENV"
-          ls -la
-      - name: Create or version dataset (hash-gated, file-verified)
-        run: |
-          # Run 52931393508: dataset existed + status ready, yet kernel saw no
-          # inputs (first create in run 52930108221 left an empty/bad dataset,
-          # hash-gate then skipped upload forever). Verify file list, not just
-          # existence; missing expected files => upload a fresh version.
-          FILES=$(kaggle datasets files "$DATASET_SLUG" 2>&1 || true)
-          echo "dataset files: $FILES"
-          if echo "$FILES" | grep -q "train_texts.jsonl.gz" && [ "$FORCE_DATASET_UPLOAD" != "true" ]; then
-            echo "dataset files verified; skipping upload (hash $INPUT_HASH)"
-          elif kaggle datasets status "$DATASET_SLUG" >/dev/null 2>&1; then
-            echo "uploading new dataset version (inputs missing or forced; hash $INPUT_HASH)"
-            kaggle datasets version -p kaggle/horizon-recovery/data -m "inputs $INPUT_HASH" --dir-mode zip
-          else
-            kaggle datasets create -p kaggle/horizon-recovery/data --dir-mode zip
-          fi
-      - name: Wait for dataset ready (fail fast on error)
-        run: |
-          for i in $(seq 1 40); do
-            S=$(kaggle datasets status "$DATASET_SLUG" 2>&1 || true)
-            echo "dataset status: $S"
-            # Freshly created private datasets return 403/permission/not-found
-            # from `datasets status` while processing (run 52930108221: create
-            # succeeded, status 403 immediately). Treat as pending, not fatal.
-            if echo "$S" | grep -qiE '403|permission|not found|forbidden'; then
-              echo "dataset processing (status not yet visible); waiting"; sleep 15; continue
-            fi
-            if echo "$S" | grep -qiE 'error|failed'; then
-              echo "dataset in error state, failing fast"; exit 1
-            fi
-            if echo "$S" | grep -qiE 'ready|complete'; then
-              F=$(kaggle datasets files "$DATASET_SLUG" 2>&1 || true)
-              echo "dataset files: $F"
-              if echo "$F" | grep -q "train_texts.jsonl.gz"; then echo "dataset ready + files verified"; exit 0; fi
-              echo "dataset ready but inputs missing; waiting for version processing"
-            fi
-            sleep 15
+          for f in train_texts.jsonl.gz.b64 eval.json.gz.b64 heads_int8.npz.b64 tokenizer_pruned.json.gz.b64 keep_ids.npy.gz.b64 cache.part-aa cache.part-ab cache.part-ac cache.part-ad; do
+            curl -fsI "https://raw.githubusercontent.com/Celestios/simkgc_pipeline/bef79cf/kaggle/horizon-recovery/data/$f" | head -1
           done
-          echo "dataset not ready after 10 minutes"; exit 1
       - name: Inject config overrides into notebook (checkout only, not committed)
         env:
           KNOBS_JSON: ${{ toJSON(inputs) }}
@@ -115,7 +79,7 @@ jobs:
             OUT=$(kaggle kernels push -p kaggle/horizon-recovery 2>&1) && RC=0 || RC=$?
             echo "$OUT"
             if [ $RC -eq 0 ] && ! echo "$OUT" | grep -qi "not valid dataset sources"; then exit 0; fi
-            echo "push rejected or dataset source not attached; retrying in 30s"
+            echo "push rejected; retrying in 30s"
             sleep 30
           done
           echo "kernel push failed after 10 attempts"; exit 1

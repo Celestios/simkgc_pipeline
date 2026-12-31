@@ -17,6 +17,9 @@ on:
       w_mse: {description: "Relative MSE loss weight", type: string, default: "0.5"}
       w_contrastive: {description: "In-batch contrastive loss weight", type: string, default: "0.25"}
       tau: {description: "Contrastive temperature", type: string, default: "0.05"}
+      teacher_mode: {description: "full22 | dual (full22 + fa-en MiniLM dual loss, Gemini pilot)", type: string, default: "full22"}
+      w_minilm: {description: "Dual-teacher MiniLM cosine weight (dual mode)", type: string, default: "0.5"}
+      w_pair: {description: "Pairwise geometry loss weight", type: string, default: "0.0"}
       max_wallclock_s: {description: "Notebook wall-clock cap seconds (<=3600)", type: string, default: "3600"}
 jobs:
   run-kernel:
@@ -58,7 +61,13 @@ jobs:
           for i in $(seq 1 40); do
             S=$(kaggle datasets status "$DATASET_SLUG" 2>&1 || true)
             echo "dataset status: $S"
-            if echo "$S" | grep -qiE 'error|failed|not found|permission'; then
+            # Freshly created private datasets return 403/permission/not-found
+            # from `datasets status` while processing (run 52930108221: create
+            # succeeded, status 403 immediately). Treat as pending, not fatal.
+            if echo "$S" | grep -qiE '403|permission|not found|forbidden'; then
+              echo "dataset processing (status not yet visible); waiting"; sleep 15; continue
+            fi
+            if echo "$S" | grep -qiE 'error|failed'; then
               echo "dataset in error state, failing fast"; exit 1
             fi
             if echo "$S" | grep -qiE 'ready|complete'; then echo "dataset ready"; exit 0; fi
@@ -72,9 +81,10 @@ jobs:
           python3 - <<'PY'
           import json, os, re
           raw = json.loads(os.environ["KNOBS_JSON"])
-          floats = ["lr", "w_cos", "w_mse", "w_contrastive", "tau"]
+          floats = ["lr", "w_cos", "w_mse", "w_contrastive", "tau", "w_minilm", "w_pair"]
           ints = ["epochs", "batch_size", "max_wallclock_s"]
-          ov = {"variant": str(raw["variant"])}
+          ov = {"variant": str(raw["variant"]), "teacher_mode": str(raw["teacher_mode"])}
+          assert ov["teacher_mode"] in ("full22", "dual"), "teacher_mode full22|dual"
           for k in floats: ov[k] = float(raw[k])
           for k in ints: ov[k] = int(raw[k])
           assert re.fullmatch(r"[A-Za-z0-9._-]+", ov["variant"]), "variant: [A-Za-z0-9._-] only"

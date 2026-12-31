@@ -8,7 +8,5 @@
   "enable_gpu": true,
   "enable_internet": true,
   "machine_shape": "NvidiaTeslaT4",
-  "dataset_sources": [
-    "shahinid/centrode-horizon-recovery-data"
-  ]
+  "dataset_sources": []
 }

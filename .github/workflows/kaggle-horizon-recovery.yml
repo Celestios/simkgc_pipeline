@@ -1,0 +1,189 @@
+name: Kaggle Horizon recovery distillation
+on:
+  workflow_dispatch:
+    inputs:
+      force_dataset_upload:
+        description: "Force dataset version upload even if it exists"
+        type: boolean
+        default: false
+      variant:
+        description: "Variation name (W&B run suffix + manifest)"
+        type: string
+        default: "recovery-v1"
+      lr: {description: "Student LR (embeddings frozen)", type: string, default: "2e-5"}
+      epochs: {description: "Epochs (epoch-1 kill check applies)", type: string, default: "4"}
+      batch_size: {description: "Training batch size", type: string, default: "320"}
+      w_cos: {description: "Cosine loss weight", type: string, default: "1.0"}
+      w_mse: {description: "Relative MSE loss weight", type: string, default: "0.5"}
+      w_contrastive: {description: "In-batch contrastive loss weight", type: string, default: "0.25"}
+      tau: {description: "Contrastive temperature", type: string, default: "0.05"}
+      max_wallclock_s: {description: "Notebook wall-clock cap seconds (<=3600)", type: string, default: "3600"}
+jobs:
+  run-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KERNEL_SLUG: shahinid/centrode-horizon-recovery
+      DATASET_SLUG: shahinid/centrode-horizon-recovery-data
+      FORCE_DATASET_UPLOAD: ${{ inputs.force_dataset_upload }}
+      VARIANT: ${{ inputs.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Kaggle CLI
+        run: pip install -q "kaggle>=1.8"
+      - name: Decode data inputs + hash manifest
+        run: |
+          cd kaggle/horizon-recovery/data
+          cat cache.part-* > concepts_256d_int8.bin.gz.b64; rm cache.part-*
+          for f in *.b64; do base64 -d "$f" > "${f%.b64}"; rm "$f"; done
+          sha256sum train_texts.jsonl.gz eval.json.gz heads_int8.npz concepts_256d_int8.bin.gz tokenizer_pruned.json.gz keep_ids.npy.gz dataset-metadata.json > INPUT_SHA256SUMS.txt
+          cat INPUT_SHA256SUMS.txt
+          echo "INPUT_HASH=$(sha256sum INPUT_SHA256SUMS.txt | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          ls -la
+      - name: Create or version dataset (hash-gated)
+        run: |
+          if kaggle datasets status "$DATASET_SLUG" >/dev/null 2>&1; then
+            if [ "$FORCE_DATASET_UPLOAD" = "true" ]; then
+              echo "force_dataset_upload=true: uploading new version (input hash $INPUT_HASH)"
+              kaggle datasets version -p kaggle/horizon-recovery/data -m "inputs $INPUT_HASH" --dir-mode zip
+            else
+              echo "dataset exists; skipping upload (hash $INPUT_HASH; use force_dataset_upload input to replace)"
+            fi
+          else
+            kaggle datasets create -p kaggle/horizon-recovery/data --dir-mode zip
+          fi
+      - name: Wait for dataset ready (fail fast on error)
+        run: |
+          for i in $(seq 1 40); do
+            S=$(kaggle datasets status "$DATASET_SLUG" 2>&1 || true)
+            echo "dataset status: $S"
+            if echo "$S" | grep -qiE 'error|failed|not found|permission'; then
+              echo "dataset in error state, failing fast"; exit 1
+            fi
+            if echo "$S" | grep -qiE 'ready|complete'; then echo "dataset ready"; exit 0; fi
+            sleep 15
+          done
+          echo "dataset not ready after 10 minutes"; exit 1
+      - name: Inject config overrides into notebook (checkout only, not committed)
+        env:
+          KNOBS_JSON: ${{ toJSON(inputs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          raw = json.loads(os.environ["KNOBS_JSON"])
+          floats = ["lr", "w_cos", "w_mse", "w_contrastive", "tau"]
+          ints = ["epochs", "batch_size", "max_wallclock_s"]
+          ov = {"variant": str(raw["variant"])}
+          for k in floats: ov[k] = float(raw[k])
+          for k in ints: ov[k] = int(raw[k])
+          assert re.fullmatch(r"[A-Za-z0-9._-]+", ov["variant"]), "variant: [A-Za-z0-9._-] only"
+          assert ov["max_wallclock_s"] <= 3600, "GPU cap: max_wallclock_s must be <= 3600"
+          assert 1 <= ov["epochs"] <= 6, "epochs must be 1..6"
+          assert 32 <= ov["batch_size"] <= 1024, "batch_size must be 32..1024"
+          assert 0 < ov["lr"] <= 1e-4, "lr must be in (0, 1e-4] (conservative recovery)"
+          path = "kaggle/horizon-recovery/centrode-horizon-recovery.ipynb"
+          nb = open(path).read()
+          marker = "CONFIG_OVERRIDES = {}  # __CONFIG_OVERRIDES__"
+          assert marker in nb, "override marker missing in notebook"
+          nb = nb.replace(marker, "CONFIG_OVERRIDES = " + repr(ov) + "  # injected by workflow")
+          open(path, "w").write(nb)
+          print("injected overrides:", json.dumps(ov, sort_keys=True))
+          PY
+      - name: Push kernel (starts GPU run, 1.0h cap in notebook)
+        run: |
+          for i in $(seq 1 10); do
+            OUT=$(kaggle kernels push -p kaggle/horizon-recovery 2>&1) && RC=0 || RC=$?
+            echo "$OUT"
+            if [ $RC -eq 0 ] && ! echo "$OUT" | grep -qi "not valid dataset sources"; then exit 0; fi
+            echo "push rejected or dataset source not attached; retrying in 30s"
+            sleep 30
+          done
+          echo "kernel push failed after 10 attempts"; exit 1
+      - name: Poll kernel status
+        run: |
+          for i in $(seq 1 320); do
+            S=$(kaggle kernels status "$KERNEL_SLUG" 2>&1 || true)
+            echo "$S"
+            if echo "$S" | grep -qi 'complete'; then exit 0; fi
+            if echo "$S" | grep -qiE 'error|cancel'; then exit 1; fi
+            sleep 30
+          done
+          echo "kernel did not finish within poll window (160 min)"; exit 1
+      - name: Download kernel output
+        if: always()
+        run: |
+          mkdir -p kernel-output
+          kaggle kernels output "$KERNEL_SLUG" -p kernel-output || true
+          ls -la kernel-output
+          for f in kernel-output/*.log kernel-output/**/error.txt kernel-output/error.txt kernel-output/**/manifest.json; do
+            [ -f "$f" ] && echo "===== $f =====" && cat "$f" || true
+          done
+      - name: Log run to W&B (post-hoc, optional)
+        if: always()
+        continue-on-error: true
+        env:
+          WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+        run: |
+          if [ -z "$WANDB_API_KEY" ]; then
+            echo "WANDB_API_KEY secret not set; skipping W&B logging"
+            exit 0
+          fi
+          pip install -q wandb
+          python3 - <<'PY'
+          import glob, json, os
+          import wandb
+
+          manifests = sorted(glob.glob("kernel-output/**/manifest.json", recursive=True))
+          manifest = {}
+          if manifests:
+              with open(manifests[0]) as f:
+                  manifest = json.load(f)
+          logs = sorted(glob.glob("kernel-output/*.log"))
+          log_text = ""
+          if logs:
+              with open(logs[0], errors="replace") as f:
+                  log_text = f.read()
+
+          def flatten(obj, prefix=""):
+              out = {}
+              if isinstance(obj, dict):
+                  for k, v in obj.items():
+                      out.update(flatten(v, f"{prefix}{k}."))
+              elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
+                  out[prefix.rstrip(".")] = obj
+              return out
+
+          config = manifest.get("config", {}) if isinstance(manifest, dict) else {}
+          run = wandb.init(
+              project="centrode-semantic",
+              name=f"kaggle-horizon-recovery-{os.environ.get('GITHUB_RUN_NUMBER', 'local')}-{os.environ.get('VARIANT', 'recovery-v1')}",
+              config=config if isinstance(config, dict) else {"config": str(config)},
+              tags=["kaggle", "horizon-recovery", "post-hoc", os.environ.get("VARIANT", "recovery-v1")],
+          )
+          history = manifest.get("history") if isinstance(manifest, dict) else None
+          if isinstance(history, list):
+              for i, row in enumerate(history):
+                  if isinstance(row, dict):
+                      wandb.log(flatten(row), step=i)
+          metrics = {k: v for k, v in flatten(manifest).items()
+                     if not k.startswith("config.") and not k.startswith("history.")}
+          metrics["manifest_found"] = 1 if manifests else 0
+          metrics["kernel_log_chars"] = len(log_text)
+          wandb.log(metrics)
+          if isinstance(manifest, dict) and manifest.get("status"):
+              run.summary["status"] = str(manifest["status"])
+          if log_text:
+              with open("kernel.log", "w") as f:
+                  f.write(log_text)
+              run.save("kernel.log")
+          run.finish()
+          print("W&B post-hoc logging done")
+          PY
+      - name: Upload output artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: centrode-horizon-recovery-output
+          path: kernel-output
+          if-no-files-found: warn

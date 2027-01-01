@@ -9,17 +9,21 @@ on:
       variant:
         description: "Variation name (W&B run suffix + manifest)"
         type: string
-        default: "recovery-v1"
-      lr: {description: "Student LR (embeddings frozen)", type: string, default: "2e-5"}
-      epochs: {description: "Epochs (epoch-1 kill check applies)", type: string, default: "4"}
-      batch_size: {description: "Training batch size", type: string, default: "320"}
-      w_cos: {description: "Cosine loss weight", type: string, default: "1.0"}
-      w_mse: {description: "Relative MSE loss weight", type: string, default: "0.5"}
+        default: "dual-v2"
+      lr: {description: "Student LR", type: string, default: "3e-5"}
+      epochs: {description: "Epochs (epoch-1 kill check applies)", type: string, default: "6"}
+      batch_size: {description: "Training batch size", type: string, default: "256"}
+      w_cos: {description: "Cosine loss weight (full22)", type: string, default: "0.5"}
+      w_mse: {description: "Relative MSE loss weight", type: string, default: "0.25"}
       w_contrastive: {description: "In-batch contrastive loss weight", type: string, default: "0.25"}
       tau: {description: "Contrastive temperature", type: string, default: "0.05"}
-      teacher_mode: {description: "full22 | dual (full22 + fa-en MiniLM dual loss, Gemini pilot)", type: string, default: "full22"}
-      w_minilm: {description: "Dual-teacher MiniLM cosine weight (dual mode)", type: string, default: "0.5"}
-      w_pair: {description: "Pairwise geometry loss weight", type: string, default: "0.0"}
+      teacher_mode: {description: "full22 | dual (full22 + fa-en MiniLM dual loss)", type: string, default: "dual"}
+      w_minilm: {description: "Dual-teacher MiniLM cosine weight (dual mode)", type: string, default: "1.5"}
+      w_pair: {description: "Pairwise geometry loss weight (vs MiniLM in dual)", type: string, default: "0.5"}
+      phrase_repeat: {description: "Phrase-row repeats per epoch", type: string, default: "2"}
+      title_keep_frac: {description: "faWiki title keep fraction per epoch", type: string, default: "0.5"}
+      emb_lr_ratio: {description: "Embedding LR ratio (unfrozen)", type: string, default: "0.2"}
+      freeze_embeddings: {description: "Freeze embeddings", type: boolean, default: false}
       max_wallclock_s: {description: "Notebook wall-clock cap seconds (<=3600)", type: string, default: "3600"}
 jobs:
   run-kernel:
@@ -54,9 +58,9 @@ jobs:
           python3 - <<'PY'
           import json, os, re
           raw = json.loads(os.environ["KNOBS_JSON"])
-          floats = ["lr", "w_cos", "w_mse", "w_contrastive", "tau", "w_minilm", "w_pair"]
-          ints = ["epochs", "batch_size", "max_wallclock_s"]
-          ov = {"variant": str(raw["variant"]), "teacher_mode": str(raw["teacher_mode"])}
+          floats = ["lr", "w_cos", "w_mse", "w_contrastive", "tau", "w_minilm", "w_pair", "title_keep_frac", "emb_lr_ratio"]
+          ints = ["epochs", "batch_size", "max_wallclock_s", "phrase_repeat"]
+          ov = {"variant": str(raw["variant"]), "teacher_mode": str(raw["teacher_mode"]), "freeze_embeddings": bool(raw["freeze_embeddings"])}
           assert ov["teacher_mode"] in ("full22", "dual"), "teacher_mode full22|dual"
           for k in floats: ov[k] = float(raw[k])
           for k in ints: ov[k] = int(raw[k])
@@ -65,6 +69,8 @@ jobs:
           assert 1 <= ov["epochs"] <= 6, "epochs must be 1..6"
           assert 32 <= ov["batch_size"] <= 1024, "batch_size must be 32..1024"
           assert 0 < ov["lr"] <= 1e-4, "lr must be in (0, 1e-4] (conservative recovery)"
+          assert 1 <= ov["phrase_repeat"] <= 4 and 0 < ov["title_keep_frac"] <= 1
+          assert 0 <= ov["emb_lr_ratio"] <= 1 and ov["w_minilm"] >= 0 and ov["w_pair"] >= 0
           path = "kaggle/horizon-recovery/centrode-horizon-recovery.ipynb"
           nb = open(path).read()
           marker = "CONFIG_OVERRIDES = {}  # __CONFIG_OVERRIDES__"
